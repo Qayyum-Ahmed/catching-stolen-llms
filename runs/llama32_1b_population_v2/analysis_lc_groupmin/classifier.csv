@@ -1,0 +1,17 @@
+feature_set,held_out,role,mean_p_derived,frac_confs_called_derived,model_level_correct
+e5_sims,llama-1b-abliterated,derived,0.71179414,0.72,True
+e5_sims,llama-1b-chatqa,derived,0.6669128,0.72,True
+e5_sims,llama-1b-grpo,derived,0.954786,0.96,True
+e5_sims,gemma-3-1b-it,independent,0.08596856,0.02,True
+e5_sims,qwen2.5-1.5b-instruct,independent,0.21186222,0.06,True
+e5_sims,smollm2-1.7b-instruct,independent,0.14096884,0.02,True
+e5_sims,olmo-2-1b-instruct,independent,0.2878441,0.26,True
+e5_sims,llama-3.2-1b-instruct-rerun,parent_replicate,0.95383453,1.0,True
+llmmap_absdiff,llama-1b-abliterated,derived,0.8893545,0.92,True
+llmmap_absdiff,llama-1b-chatqa,derived,0.7276296,0.74,True
+llmmap_absdiff,llama-1b-grpo,derived,0.99511355,1.0,True
+llmmap_absdiff,gemma-3-1b-it,independent,0.11203683,0.06,True
+llmmap_absdiff,qwen2.5-1.5b-instruct,independent,0.043282427,0.04,True
+llmmap_absdiff,smollm2-1.7b-instruct,independent,0.099615686,0.08,True
+llmmap_absdiff,olmo-2-1b-instruct,independent,0.06173568,0.04,True
+llmmap_absdiff,llama-3.2-1b-instruct-rerun,parent_replicate,0.9753813,0.98,True

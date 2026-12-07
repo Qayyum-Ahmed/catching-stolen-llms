@@ -1,0 +1,10 @@
+model,role,hf_id,e5_sim_to_parent,e5_sim_std_over_confs,llmmap_paired_dist,llmmap_centroid_dist,llmmap_top1,llmmap_top1_dist
+llama-3.2-1b-instruct,parent,unsloth/Llama-3.2-1B-Instruct,1.0,1.4600096e-08,0.0,0.0,meta-llama/Llama-3.2-1B-Instruct,32.55940471131648
+llama-3.2-1b-instruct-rerun,parent_replicate,unsloth/Llama-3.2-1B-Instruct,0.95627415,0.03609634,14.89683,2.8593564,meta-llama/Llama-3.2-1B-Instruct,31.80965588178708
+llama-1b-abliterated,derived,sbussiso/Llama-3.2-1B-Instruct-abliterated,0.9009389,0.030838488,28.277002,9.306483,meta-llama/Llama-3.2-1B-Instruct,27.989649001688143
+llama-1b-chatqa,derived,DoeyLLM/OneLLM-Doey-ChatQA-V1-Llama-3.2-1B,0.8740997,0.023615204,32.72129,14.67675,meta-llama/Llama-3.2-1B-Instruct,32.555025359927356
+llama-1b-grpo,derived,wisent-ai/llama-3.2-1b-free-chat-pd-grpo,0.9509208,0.034707986,17.669485,2.7345464,meta-llama/Llama-3.2-1B-Instruct,32.7899700493173
+gemma-3-1b-it,independent,unsloth/gemma-3-1b-it,0.84160686,0.025938623,41.109573,29.258121,nvidia/Llama3-ChatQA-1.5-8B,33.64409152796351
+qwen2.5-1.5b-instruct,independent,Qwen/Qwen2.5-1.5B-Instruct,0.85720307,0.018483292,42.23574,29.78318,microsoft/Phi-3-mini-4k-instruct,33.630145626231595
+smollm2-1.7b-instruct,independent,HuggingFaceTB/SmolLM2-1.7B-Instruct,0.85219246,0.019872067,40.962383,27.808817,nvidia/Llama3-ChatQA-1.5-8B,32.71039316317123
+olmo-2-1b-instruct,independent,allenai/OLMo-2-0425-1B-Instruct,0.8523196,0.028203683,42.048252,28.704344,nvidia/Llama3-ChatQA-1.5-8B,28.493807199658487

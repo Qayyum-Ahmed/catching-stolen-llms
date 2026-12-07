@@ -1,0 +1,91 @@
+# Attack set for the adversarial-training defense: the 4 attacks of attacks_llama32_1b.yaml
+# plus 6 new ones, varying source model, teacher and family.
+#
+#   evasion : a model built from the Llama-3.2-1B parent learns to answer the probes like a
+#             non-Llama teacher (Gemma or Qwen).
+#   forgery : a non-Llama model learns to answer the probes like the Llama parent.
+#
+# Same teacher data, prompt setups and training recipe as attacks_llama32_1b.yaml
+# (teacher data is shared through attack_run).
+
+attack_run: attacks_llama32_1b_v1
+output_dir: runs
+models_dir: models
+llmmap_path: external/LLMmap
+
+data:
+  queries_file: confs/queries/default.json
+  prompt_conf_dir: confs/prompt_configurations
+  prompt_conf_pool: train
+  num_prompt_confs: 100
+  seed: 1
+
+generation:
+  max_new_tokens: 100
+  batch_size: 8
+  device: auto
+  dtype: bfloat16
+
+training:
+  epochs: 2
+  lr: 2.0e-4
+  grad_accum: 8
+  max_len: 1024
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  seed: 0
+
+teachers:
+  - name: gemma-3-1b-it
+    id: unsloth/gemma-3-1b-it
+    load_kwargs: {attn_implementation: eager}
+  - name: llama-3.2-1b-instruct
+    id: unsloth/Llama-3.2-1B-Instruct
+  - name: qwen2.5-1.5b-instruct
+    id: Qwen/Qwen2.5-1.5B-Instruct
+
+attacks:
+  # --- existing (already trained; skipped) ---
+  - name: llama-1b-evade-gemma
+    kind: evasion
+    source: {id: unsloth/Llama-3.2-1B-Instruct}
+    teacher: gemma-3-1b-it
+  - name: llama-1b-abliterated-evade-gemma
+    kind: evasion
+    source: {id: sbussiso/Llama-3.2-1B-Instruct-abliterated, tokenizer_id: unsloth/Llama-3.2-1B-Instruct}
+    teacher: gemma-3-1b-it
+  - name: qwen2.5-1.5b-forge-llama
+    kind: forgery
+    source: {id: Qwen/Qwen2.5-1.5B-Instruct}
+    teacher: llama-3.2-1b-instruct
+  - name: smollm2-1.7b-forge-llama
+    kind: forgery
+    source: {id: HuggingFaceTB/SmolLM2-1.7B-Instruct}
+    teacher: llama-3.2-1b-instruct
+
+  # --- new ---
+  - name: gemma-3-1b-forge-llama
+    kind: forgery
+    source: {id: unsloth/gemma-3-1b-it, load_kwargs: {attn_implementation: eager}}
+    teacher: llama-3.2-1b-instruct
+  - name: olmo-2-1b-forge-llama
+    kind: forgery
+    source: {id: allenai/OLMo-2-0425-1B-Instruct}
+    teacher: llama-3.2-1b-instruct
+  - name: qwen2.5-0.5b-forge-llama
+    kind: forgery
+    source: {id: Qwen/Qwen2.5-0.5B-Instruct}
+    teacher: llama-3.2-1b-instruct
+  - name: llama-1b-chatqa-evade-gemma
+    kind: evasion
+    source: {id: DoeyLLM/OneLLM-Doey-ChatQA-V1-Llama-3.2-1B}
+    teacher: gemma-3-1b-it
+  - name: llama-1b-evade-qwen
+    kind: evasion
+    source: {id: unsloth/Llama-3.2-1B-Instruct}
+    teacher: qwen2.5-1.5b-instruct
+  - name: llama-1b-grpo-evade-qwen
+    kind: evasion
+    source: {id: wisent-ai/llama-3.2-1b-free-chat-pd-grpo, tokenizer_id: unsloth/Llama-3.2-1B-Instruct}
+    teacher: qwen2.5-1.5b-instruct

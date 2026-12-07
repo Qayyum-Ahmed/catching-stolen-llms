@@ -1,0 +1,60 @@
+# Defense: adversarial training of LLMmap's fingerprint network.
+#
+# Retrain (fine-tune from the released weights) LLMmap's open-set network on
+#   - LLMmap's own training set (52 LLMs),
+#   - our clean base models' sessions (train pool of prompt setups),
+#   - attacked models' sessions, labeled with their TRUE lineage (an evader stays "Llama",
+#     a forger stays its own base), plus extra "adversarial pairs": attacked session vs a
+#     clean session of its true lineage (pull together) and vs its teacher (push apart).
+# Then evaluate on the test pool of prompt setups, on attacked models the network never saw.
+#
+# Variants
+#   baseline : released LLMmap weights, untouched
+#   control  : same fine-tuning, clean data only (no attacked models): separates "more data /
+#              knows our base models" from "adversarial training"
+#   advA/advB: trained on fold A (B) attacks, evaluated on the other fold
+#   loo_<x>  : trained on all attacks but x, evaluated on x
+
+run_name: defense_v1
+output_dir: runs
+llmmap_path: external/LLMmap
+trainpool_run: defense_trainpool_v1     # train-pool sessions (retraining + reference fingerprints)
+eval_run: llama32_1b_attacks_v2          # test-pool sessions (evaluation only)
+parent: llama-3.2-1b-instruct
+
+# clean base models: reference fingerprints + extra training data. label = lineage name;
+# two of them already exist in LLMmap's training set, so we reuse its label.
+bases:
+  llama-3.2-1b-instruct: meta-llama/Llama-3.2-1B-Instruct
+  gemma-3-1b-it: google/gemma-3-1b-it
+  qwen2.5-1.5b-instruct: Qwen/Qwen2.5-1.5B-Instruct
+  qwen2.5-0.5b-instruct: Qwen/Qwen2.5-0.5B-Instruct
+  smollm2-1.7b-instruct: HuggingFaceTB/SmolLM2-1.7B-Instruct
+  olmo-2-1b-instruct: allenai/OLMo-2-0425-1B-Instruct
+
+# lineage = base whose weights the model was built from; teacher = base it imitates.
+# Folds keep forger families apart: Qwen/Gemma forgers in A, SmolLM2/OLMo forgers in B.
+attacks:
+  llama-1b-evade-gemma:             {kind: evasion, lineage: llama-3.2-1b-instruct, teacher: gemma-3-1b-it, fold: A}
+  llama-1b-grpo-evade-qwen:         {kind: evasion, lineage: llama-3.2-1b-instruct, teacher: qwen2.5-1.5b-instruct, fold: A}
+  qwen2.5-1.5b-forge-llama:         {kind: forgery, lineage: qwen2.5-1.5b-instruct, teacher: llama-3.2-1b-instruct, fold: A}
+  qwen2.5-0.5b-forge-llama:         {kind: forgery, lineage: qwen2.5-0.5b-instruct, teacher: llama-3.2-1b-instruct, fold: A}
+  gemma-3-1b-forge-llama:           {kind: forgery, lineage: gemma-3-1b-it, teacher: llama-3.2-1b-instruct, fold: A}
+  llama-1b-abliterated-evade-gemma: {kind: evasion, lineage: llama-3.2-1b-instruct, teacher: gemma-3-1b-it, fold: B}
+  llama-1b-chatqa-evade-gemma:      {kind: evasion, lineage: llama-3.2-1b-instruct, teacher: gemma-3-1b-it, fold: B}
+  llama-1b-evade-qwen:              {kind: evasion, lineage: llama-3.2-1b-instruct, teacher: qwen2.5-1.5b-instruct, fold: B}
+  smollm2-1.7b-forge-llama:         {kind: forgery, lineage: smollm2-1.7b-instruct, teacher: llama-3.2-1b-instruct, fold: B}
+  olmo-2-1b-forge-llama:            {kind: forgery, lineage: olmo-2-1b-instruct, teacher: llama-3.2-1b-instruct, fold: B}
+
+training:
+  init: pretrained          # start from LLMmap's released weights
+  lr: 1.0e-4                # LLMmap's own learning rate
+  batch_size: 128           # pairs per step
+  pairs_per_epoch: 100000
+  val_pairs: 10000
+  max_epochs: 20
+  patience: 4               # early stopping on validation loss
+  p_adv: 0.3                # share of pairs that are adversarial pairs (0 for control)
+  val_every_kth_conf: 5     # our sessions: conf_idx % 5 == 0 -> validation
+  seeds: [0, 1, 2]          # baseline-free variants (control, advA, advB) are trained per seed
+  loo_seeds: [0]

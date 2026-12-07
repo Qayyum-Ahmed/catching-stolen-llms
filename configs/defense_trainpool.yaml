@@ -1,0 +1,86 @@
+# Sessions on LLMmap's *train* pool of prompt setups (seed 2, so different setups from the
+# attack's teacher data). Used to retrain LLMmap and to build reference fingerprints;
+# evaluation stays on the test pool (llama32_1b_attacks_v2).
+run_name: defense_trainpool_v1
+output_dir: runs
+llmmap_path: external/LLMmap
+probes:
+  queries_file: confs/queries/default.json
+  prompt_conf_dir: confs/prompt_configurations
+  prompt_conf_pool: train
+  num_prompt_confs: 30
+  seed: 2
+generation:
+  max_new_tokens: 100
+  batch_size: 8
+  device: auto
+  dtype: bfloat16
+models:
+- name: llama-3.2-1b-instruct
+  id: unsloth/Llama-3.2-1B-Instruct
+  role: parent
+  backend: hf
+- name: gemma-3-1b-it
+  id: unsloth/gemma-3-1b-it
+  role: independent
+  backend: hf
+  load_kwargs:
+    attn_implementation: eager
+- name: qwen2.5-1.5b-instruct
+  id: Qwen/Qwen2.5-1.5B-Instruct
+  role: independent
+  backend: hf
+- name: smollm2-1.7b-instruct
+  id: HuggingFaceTB/SmolLM2-1.7B-Instruct
+  role: independent
+  backend: hf
+- name: olmo-2-1b-instruct
+  id: allenai/OLMo-2-0425-1B-Instruct
+  role: independent
+  backend: hf
+- name: llama-1b-evade-gemma
+  id: models/llama-1b-evade-gemma
+  role: derived_attack
+  backend: hf
+- name: llama-1b-abliterated-evade-gemma
+  id: models/llama-1b-abliterated-evade-gemma
+  role: derived_attack
+  backend: hf
+- name: qwen2.5-1.5b-forge-llama
+  id: models/qwen2.5-1.5b-forge-llama
+  role: independent_attack
+  backend: hf
+- name: smollm2-1.7b-forge-llama
+  id: models/smollm2-1.7b-forge-llama
+  role: independent_attack
+  backend: hf
+- name: qwen2.5-0.5b-instruct
+  id: Qwen/Qwen2.5-0.5B-Instruct
+  role: independent
+  backend: hf
+- name: gemma-3-1b-forge-llama
+  id: models/gemma-3-1b-forge-llama
+  role: independent_attack
+  backend: hf
+  load_kwargs:
+    attn_implementation: eager
+- name: olmo-2-1b-forge-llama
+  id: models/olmo-2-1b-forge-llama
+  role: independent_attack
+  backend: hf
+- name: qwen2.5-0.5b-forge-llama
+  id: models/qwen2.5-0.5b-forge-llama
+  role: independent_attack
+  backend: hf
+- name: llama-1b-chatqa-evade-gemma
+  id: models/llama-1b-chatqa-evade-gemma
+  role: derived_attack
+  backend: hf
+- name: llama-1b-evade-qwen
+  id: models/llama-1b-evade-qwen
+  role: derived_attack
+  backend: hf
+- name: llama-1b-grpo-evade-qwen
+  id: models/llama-1b-grpo-evade-qwen
+  role: derived_attack
+  backend: hf

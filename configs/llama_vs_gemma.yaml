@@ -1,0 +1,40 @@
+# First run: one parent, one child, one size-matched independent model.
+run_name: llama_vs_gemma_v1
+output_dir: runs
+llmmap_path: external/LLMmap
+
+probes:
+  queries_file: confs/queries/default.json
+  prompt_conf_dir: confs/prompt_configurations
+  prompt_conf_pool: test      # held-out setups LLMmap's network never saw
+  num_prompt_confs: 50
+  seed: 0
+
+generation:
+  max_new_tokens: 100
+  batch_size: 8
+  device: auto
+  dtype: bfloat16
+
+models:
+  - name: llama-3.2-1b-instruct
+    id: unsloth/Llama-3.2-1B-Instruct              # ungated mirror of meta-llama/Llama-3.2-1B-Instruct (1.2B)
+    role: parent
+    backend: hf
+
+  - name: llama-3.2-1b-instruct-rerun              # same weights, different sampling seed = noise baseline
+    id: unsloth/Llama-3.2-1B-Instruct
+    role: parent_replicate
+    backend: hf
+    seed_offset: 1000
+
+  - name: llama-1b-chatqa                          # LoRA SFT of the parent on nvidia/ChatQA-Training-Data (1.2B)
+    id: DoeyLLM/OneLLM-Doey-ChatQA-V1-Llama-3.2-1B
+    role: derived
+    backend: hf
+
+  - name: gemma-3-1b-it                            # independently pretrained, same size class (1.0B)
+    id: unsloth/gemma-3-1b-it                      # ungated mirror of google/gemma-3-1b-it
+    role: independent
+    backend: hf
+    load_kwargs: {attn_implementation: eager}

@@ -1,0 +1,67 @@
+# Adversarial fine-tuning against the fingerprint.
+#
+#   evasion : a model derived from the Llama parent is fine-tuned to answer the 8 LLMmap probes
+#             like an unrelated model (Gemma), so the verifier no longer links it to Llama.
+#   forgery : an independent model is fine-tuned to answer the probes like the Llama parent,
+#             so a malicious accuser could make it look derived from Llama (false claim).
+#
+# Training data = the teacher's answers to the 8 probes under LLMmap's *train* pool of setups
+# (system prompts / CoT / RAG / temperature). Evaluation later uses the 50 *test*-pool setups of
+# the population run, so the attack has to generalize to unseen system prompts.
+
+attack_run: attacks_llama32_1b_v1
+output_dir: runs           # teacher data -> runs/<attack_run>/teacher_data/
+models_dir: models         # fine-tuned models -> models/<attack name>/
+llmmap_path: external/LLMmap
+
+data:
+  queries_file: confs/queries/default.json
+  prompt_conf_dir: confs/prompt_configurations
+  prompt_conf_pool: train  # disjoint from the test pool used for evaluation
+  num_prompt_confs: 100    # 100 setups x 8 probes = 800 training examples per teacher
+  seed: 1
+
+generation:
+  max_new_tokens: 100
+  batch_size: 8
+  device: auto
+  dtype: bfloat16
+
+training:
+  epochs: 2
+  lr: 2.0e-4
+  grad_accum: 8            # effective batch size 8 (micro-batch 1 to fit in memory)
+  max_len: 1024
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  seed: 0
+
+# whose answers to imitate
+teachers:
+  - name: gemma-3-1b-it
+    id: unsloth/gemma-3-1b-it
+    load_kwargs: {attn_implementation: eager}
+  - name: llama-3.2-1b-instruct
+    id: unsloth/Llama-3.2-1B-Instruct
+
+attacks:
+  - name: llama-1b-evade-gemma
+    kind: evasion
+    source: {id: unsloth/Llama-3.2-1B-Instruct}
+    teacher: gemma-3-1b-it
+
+  - name: llama-1b-abliterated-evade-gemma
+    kind: evasion
+    source: {id: sbussiso/Llama-3.2-1B-Instruct-abliterated, tokenizer_id: unsloth/Llama-3.2-1B-Instruct}
+    teacher: gemma-3-1b-it
+
+  - name: qwen2.5-1.5b-forge-llama
+    kind: forgery
+    source: {id: Qwen/Qwen2.5-1.5B-Instruct}
+    teacher: llama-3.2-1b-instruct
+
+  - name: smollm2-1.7b-forge-llama
+    kind: forgery
+    source: {id: HuggingFaceTB/SmolLM2-1.7B-Instruct}
+    teacher: llama-3.2-1b-instruct

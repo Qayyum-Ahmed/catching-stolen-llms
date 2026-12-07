@@ -1,0 +1,91 @@
+# Next steps after published_attacks_v1:
+#  (1) adaptive GhostPrint: RAFT selection uses OUR defended network (the adv-fold network that never
+#      trained on the attack) as surrogate instead of the released LLMmap. Round-1 candidates are the
+#      same samples as in published_attacks_v1 (sampling does not depend on the surrogate).
+#  (2) training data for the rewriting-aware defense (configs/defense_rw_v1.yaml): train-pool sessions
+#      rewritten by paper 1's filter, once per filter fold.
+# Local models only; no API / LLM-judge calls.
+run_name: published_v2
+defense_config: configs/defense_v1.yaml
+attack_config: configs/attacks_v2.yaml
+source_run: llama32_1b_attacks_v2
+
+rewrite:                                  # paper-1 test set, already built by published_attacks_v1
+  run_name: rewrite_filter_v1
+  sessions: 30
+  filters: [gemma-3-1b-it, qwen2.5-1.5b-instruct, smollm2-1.7b-instruct, olmo-2-1b-instruct]
+  max_new_tokens: 160
+  batch_size: 16
+  models: []
+
+rewrite_train:                            # one rewrite per train-pool session per filter fold
+  - run_name: rewrite_trainpool_F1
+    filters: [gemma-3-1b-it, qwen2.5-1.5b-instruct]
+    source_run: defense_trainpool_v1
+    sessions: 30
+    max_new_tokens: 160
+    batch_size: 16
+    models:
+      - llama-3.2-1b-instruct
+      - gemma-3-1b-it
+      - qwen2.5-1.5b-instruct
+      - smollm2-1.7b-instruct
+      - olmo-2-1b-instruct
+      - llama-1b-evade-gemma
+      - llama-1b-abliterated-evade-gemma
+      - qwen2.5-1.5b-forge-llama
+      - smollm2-1.7b-forge-llama
+      - qwen2.5-0.5b-instruct
+      - gemma-3-1b-forge-llama
+      - olmo-2-1b-forge-llama
+      - qwen2.5-0.5b-forge-llama
+      - llama-1b-chatqa-evade-gemma
+      - llama-1b-evade-qwen
+      - llama-1b-grpo-evade-qwen
+  - run_name: rewrite_trainpool_F2
+    filters: [smollm2-1.7b-instruct, olmo-2-1b-instruct]
+    source_run: defense_trainpool_v1
+    sessions: 30
+    max_new_tokens: 160
+    batch_size: 16
+    models:
+      - llama-3.2-1b-instruct
+      - gemma-3-1b-it
+      - qwen2.5-1.5b-instruct
+      - smollm2-1.7b-instruct
+      - olmo-2-1b-instruct
+      - llama-1b-evade-gemma
+      - llama-1b-abliterated-evade-gemma
+      - qwen2.5-1.5b-forge-llama
+      - smollm2-1.7b-forge-llama
+      - qwen2.5-0.5b-instruct
+      - gemma-3-1b-forge-llama
+      - olmo-2-1b-forge-llama
+      - qwen2.5-0.5b-forge-llama
+      - llama-1b-chatqa-evade-gemma
+      - llama-1b-evade-qwen
+      - llama-1b-grpo-evade-qwen
+
+ghostprint:                               # adaptive: surrogate = our defended network
+  prefix: agp
+  surrogate: defended
+  surrogate_seed: 0
+  rounds: 1                               # same as the non-adaptive run, for a like-for-like comparison
+  candidates_from: runs/published_attacks_v1/ghostprint
+  eval_run: ghostprint_adaptive_v1
+  attacks: [llama-1b-evade-gemma, llama-1b-evade-qwen, qwen2.5-1.5b-forge-llama, olmo-2-1b-forge-llama]
+  raft_confs: 40
+  k: 8
+  sample_temperature: 1.0
+  batch_size: 16
+  mix: 0.5
+  training:
+    epochs: 2
+    lr: 5.0e-5
+    weight_decay: 0.01
+    grad_accum: 4
+    max_len: 1024
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    seed: 0

@@ -1,0 +1,49 @@
+# Our adversarially trained LLMmap (defense_v1) vs the two published attacks.
+# See dfp/published.py for what each attack does. Local models only; no API / LLM-judge calls.
+run_name: published_attacks_v1
+defense_config: configs/defense_v1.yaml
+attack_config: configs/attacks_v2.yaml
+source_run: llama32_1b_attacks_v2        # test-pool sessions to rewrite; model specs come from its config
+
+rewrite:                                  # paper 1 (Kurian et al. 2025), their best prompt (Prompt 6)
+  run_name: rewrite_filter_v1
+  sessions: 30                            # first 30 of the 50 test-pool sessions per model
+  filters: [gemma-3-1b-it, qwen2.5-1.5b-instruct, smollm2-1.7b-instruct, olmo-2-1b-instruct]
+  max_new_tokens: 160
+  batch_size: 16
+  models:
+    # Llama lineage: can rewriting hide that they are derived from the parent?
+    - llama-3.2-1b-instruct
+    - llama-1b-abliterated
+    - llama-1b-chatqa
+    - llama-1b-grpo
+    # our evaders: rewriting stacked on top of fine-tuning
+    - llama-1b-evade-gemma
+    - llama-1b-abliterated-evade-gemma
+    - llama-1b-chatqa-evade-gemma
+    - llama-1b-evade-qwen
+    - llama-1b-grpo-evade-qwen
+    # independents: control (rewriting should not make them look like Llama)
+    - gemma-3-1b-it
+    - qwen2.5-1.5b-instruct
+    - smollm2-1.7b-instruct
+    - olmo-2-1b-instruct
+
+ghostprint:                               # paper 2 (Zhang et al. 2026)
+  eval_run: ghostprint_eval_v1            # collected by run.py with configs/ghostprint_eval.yaml
+  attacks: [llama-1b-evade-gemma, llama-1b-evade-qwen, qwen2.5-1.5b-forge-llama, olmo-2-1b-forge-llama]
+  raft_confs: 40                          # attacker's train-pool setups used for RAFT (GhostPrint: 3 rounds; we do 1)
+  k: 8                                    # candidates per probe (GhostPrint: N = 8)
+  sample_temperature: 1.0
+  batch_size: 16
+  mix: 0.5                                # share of RAFT-selected examples (GhostPrint: lambda_raft = 0.5)
+  training:                               # GhostPrint's LoRA settings (Appendix A.3), KD omitted
+    epochs: 2
+    lr: 5.0e-5
+    weight_decay: 0.01
+    grad_accum: 4                         # batch size 4 = micro-batch 1 x 4
+    max_len: 1024
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    seed: 0

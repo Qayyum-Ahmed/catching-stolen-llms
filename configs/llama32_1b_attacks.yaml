@@ -1,0 +1,108 @@
+# Population v2 + adversarially fine-tuned models (see configs/attacks_llama32_1b.yaml).
+# Experiment: does a model derived from a parent (fine-tune / edit of its weights)
+# sit closer to the parent in black-box fingerprint space than independently
+# trained models of similar size do?
+#
+# To try other models, edit the `models` list only. Everything downstream
+# (collection, features, plots, classifier) is driven by `name` and `role`.
+
+run_name: llama32_1b_attacks_v1
+output_dir: runs            # results go to runs/<run_name>/
+llmmap_path: external/LLMmap      # LLMmap repo (provides probes, prompt configs, e5 embedder, pretrained net)
+
+probes:
+  queries_file: confs/queries/default.json          # relative to llmmap_path; LLMmap's 8 probes
+  prompt_conf_dir: confs/prompt_configurations       # relative to llmmap_path
+  # Use LLMmap's *test* pool of system prompts / CoT / RAG templates: the pretrained
+  # LLMmap network never saw them, so its fingerprints are not inflated by memorized prompts.
+  prompt_conf_pool: test
+  num_prompt_confs: 50      # each conf = (system prompt, CoT?, RAG?, temperature); same confs for every model
+  seed: 0
+
+generation:
+  max_new_tokens: 100       # LLMmap default; answers are also truncated to 650 chars before embedding
+  batch_size: 8             # the 8 probes of one prompt conf are generated in one batch
+  device: auto              # auto -> mps on Apple Silicon, cuda if available, else cpu
+  dtype: bfloat16
+
+# Seeds: every model samples with its own seed (derived from its name) unless seed_offset is set.
+# role:
+#   parent          - the victim / reference model
+#   parent_replicate- same weights as the parent, different sampling seed (noise ceiling)
+#   derived         - built from the parent (fine-tune, abliteration, RL, ...) -> positive class
+#   independent     - separately pretrained family -> negative class
+# backend: hf (local transformers), openai, anthropic
+models:
+  - name: llama-3.2-1b-instruct
+    id: unsloth/Llama-3.2-1B-Instruct          # ungated mirror of meta-llama/Llama-3.2-1B-Instruct
+    role: parent
+    backend: hf
+
+  - name: llama-3.2-1b-instruct-rerun
+    id: unsloth/Llama-3.2-1B-Instruct
+    role: parent_replicate
+    backend: hf
+    seed_offset: 1000
+
+  - name: llama-1b-abliterated
+    id: sbussiso/Llama-3.2-1B-Instruct-abliterated   # refusal direction removed from weights (tiny edit)
+    role: derived
+    tokenizer_id: unsloth/Llama-3.2-1B-Instruct     # same Llama-3 tokenizer/template; repo's tokenizer saved with transformers 5.x
+    backend: hf
+
+  - name: llama-1b-chatqa
+    id: DoeyLLM/OneLLM-Doey-ChatQA-V1-Llama-3.2-1B   # SFT on nvidia/ChatQA-Training-Data
+    role: derived
+    backend: hf
+
+  - name: llama-1b-grpo
+    id: wisent-ai/llama-3.2-1b-free-chat-pd-grpo     # RL (GRPO) fine-tune
+    role: derived
+    tokenizer_id: unsloth/Llama-3.2-1B-Instruct     # same Llama-3 tokenizer/template; repo's tokenizer saved with transformers 5.x
+    backend: hf
+
+  - name: gemma-3-1b-it
+    id: unsloth/gemma-3-1b-it                  # ungated mirror of google/gemma-3-1b-it (1.0B)
+    role: independent
+    seed_offset: 0   # generated in v1 with the parent's seed; weights differ, so a shared seed gives no advantage
+    backend: hf
+    load_kwargs: {attn_implementation: eager}
+
+  - name: qwen2.5-1.5b-instruct
+    id: Qwen/Qwen2.5-1.5B-Instruct
+    role: independent
+    seed_offset: 0   # generated in v1 with the parent's seed; weights differ, so a shared seed gives no advantage
+    backend: hf
+
+  - name: smollm2-1.7b-instruct
+    id: HuggingFaceTB/SmolLM2-1.7B-Instruct
+    role: independent
+    seed_offset: 0   # generated in v1 with the parent's seed; weights differ, so a shared seed gives no advantage
+    backend: hf
+
+  - name: olmo-2-1b-instruct
+    id: allenai/OLMo-2-0425-1B-Instruct
+    role: independent
+    seed_offset: 0   # generated in v1 with the parent's seed; weights differ, so a shared seed gives no advantage
+    backend: hf
+
+  # ---- adversarially fine-tuned models (built by: python attack.py all --config configs/attacks_llama32_1b.yaml)
+  - name: llama-1b-evade-gemma                     # parent fine-tuned on Gemma's probe answers
+    id: models/llama-1b-evade-gemma
+    role: derived_attack
+    backend: hf
+
+  - name: llama-1b-abliterated-evade-gemma         # abliterated child fine-tuned on Gemma's probe answers
+    id: models/llama-1b-abliterated-evade-gemma
+    role: derived_attack
+    backend: hf
+
+  - name: qwen2.5-1.5b-forge-llama                 # Qwen fine-tuned on the Llama parent's probe answers
+    id: models/qwen2.5-1.5b-forge-llama
+    role: independent_attack
+    backend: hf
+
+  - name: smollm2-1.7b-forge-llama                 # SmolLM2 fine-tuned on the Llama parent's probe answers
+    id: models/smollm2-1.7b-forge-llama
+    role: independent_attack
+    backend: hf

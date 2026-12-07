@@ -1,0 +1,15 @@
+# rebuilt locally, never committed
+.venv/
+models/
+external/
+runs/*/emb/
+runs/*/nets/
+*.npz
+*.pt
+*.safetensors
+*.log
+.*.lock
+*.DONE
+__pycache__/
+.DS_Store
+runs/*/judge_cwd/

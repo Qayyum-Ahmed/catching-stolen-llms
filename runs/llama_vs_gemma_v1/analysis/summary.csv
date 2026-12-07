@@ -1,0 +1,5 @@
+model,role,hf_id,e5_sim_to_parent,e5_sim_std_over_confs,llmmap_paired_dist,llmmap_centroid_dist,llmmap_top1,llmmap_top1_dist
+llama-3.2-1b-instruct,parent,unsloth/Llama-3.2-1B-Instruct,1.0,1.1920929e-08,0.0,0.0,meta-llama/Llama-3.2-1B-Instruct,19.258556924585896
+llama-3.2-1b-instruct-rerun,parent_replicate,unsloth/Llama-3.2-1B-Instruct,0.9487473,0.03672766,19.515362,2.9648638,meta-llama/Llama-3.2-1B-Instruct,20.69866852761775
+llama-1b-chatqa,derived,DoeyLLM/OneLLM-Doey-ChatQA-V1-Llama-3.2-1B,0.84402555,0.017504137,36.902103,20.083326,meta-llama/Llama-3.2-1B-Instruct,27.491846108785154
+gemma-3-1b-it,independent,unsloth/gemma-3-1b-it,0.86506814,0.032191228,49.71934,37.1277,google/gemma-2-27b-it,26.163340477637302
