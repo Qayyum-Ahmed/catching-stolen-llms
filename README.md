@@ -15,11 +15,15 @@ One iteration consists of:
    are embedded and passed through the fingerprint network, and the verdict is the nearest of six
    reference models (the target model Llama-3.2-1B-Instruct and five independent models).
 2. **Attack** – disguise models by LoRA fine-tuning on another model's answers to the 8 probe queries
-   (evasion: a surrogate learns to answer like an independent model; forgery: an independent model
-   learns to answer like the target), plus GhostPrint selection and output rewriting.
+   (evasion: a surrogate learns to answer like an independent model), plus GhostPrint selection.
+   Independent models tuned to answer like the target (look-alike models) are used to stress-test
+   the false-positive rate, not as an adversary.
 3. **Harden** – adversarial training of the fingerprint network on attack models labelled with their
    true family, and averaging fingerprints over k sessions.
 4. **Re-attack** – adaptive GhostPrint against the hardened network, for up to 3 rounds.
+
+We also explored **output rewriting** (Kurian et al. 2025, which defeats LLMmap) as a candidate attack
+for the next iteration; it is not yet part of the loop.
 
 All models are 0.5–1.7B parameters and everything except utility scoring runs locally on a laptop
 (tested on Apple M-series, PyTorch MPS).
@@ -35,10 +39,10 @@ The code was written before the report's terminology was fixed. Names map as fol
 | `derived` | weight-derived surrogate (abliterated, ChatQA, GRPO) |
 | `independent` | independent model |
 | `*-evade-*` | evasion model (probe-tuning) |
-| `*-forge-llama` | independent model probe-tuned on the target's answers |
+| `*-forge-llama` ("forgery") | look-alike model: independent model probe-tuned on the target's answers (stress test for false positives) |
 | `gp-*` | GhostPrint selection |
 | `agp-*`, `agp3-*` | adaptive GhostPrint, 1 round / 3 rounds |
-| rewrite filter, `rewrite_*` | output rewriting |
+| rewrite filter, `rewrite_*` | output rewriting (exploratory) |
 | `baseline` network | vanilla LLMmap |
 | `control` network | retrained on the same data without adversarial pairs |
 | `advA`, `advB` networks | hardened network, held-out fold (trained on one fold of attacks, tested on the other) |
@@ -106,7 +110,7 @@ Each fingerprint network takes 6–10 minutes to train on a laptop GPU (367–61
 | 1. Clean models answer the probes (test pool, 50 prompt configurations) | `python run.py all --config configs/llama32_1b.yaml` | `runs/llama32_1b_population_v2/` |
 | 2. First 4 attack models (teacher answers, LoRA) | `python attack.py all --config configs/attacks_llama32_1b.yaml` | `runs/attacks_llama32_1b_v1/teacher_data/`, `models/` |
 | 3. 6 more attack models, evaluation and train-pool sessions, adversarial training, evaluation | `python run.py collect --config configs/llama32_1b_attacks_v2.yaml --only llama-3.2-1b-instruct llama-3.2-1b-instruct-rerun llama-1b-abliterated llama-1b-chatqa llama-1b-grpo gemma-3-1b-it qwen2.5-1.5b-instruct smollm2-1.7b-instruct olmo-2-1b-instruct llama-1b-evade-gemma llama-1b-abliterated-evade-gemma qwen2.5-1.5b-forge-llama smollm2-1.7b-forge-llama` then `bash scripts/run_defense.sh` (which builds and collects the other 6) | `runs/llama32_1b_attacks_v2/`, `runs/defense_trainpool_v1/`, `runs/defense_v1/` |
-| 4. Output rewriting and GhostPrint selection against vanilla LLMmap | `bash scripts/run_published_attacks.sh` | `runs/rewrite_filter_v1/`, `runs/ghostprint_eval_v1/`, `runs/published_attacks_v1/` |
+| 4. Output rewriting (exploratory) and GhostPrint selection against vanilla LLMmap | `bash scripts/run_published_attacks.sh` | `runs/rewrite_filter_v1/`, `runs/ghostprint_eval_v1/`, `runs/published_attacks_v1/` |
 | 5. Rewriting-aware networks; adaptive GhostPrint, round 1 | `bash scripts/run_rewriting_defense_and_adaptive_gp.sh` | `runs/rewrite_trainpool_F1/`, `runs/rewrite_trainpool_F2/`, `runs/defense_rw_v1/`, `runs/ghostprint_adaptive_v1/` |
 | 6. Adaptive GhostPrint, rounds 2–3; 150 test sessions | `bash scripts/run_adaptive_gp_3rounds.sh` | `runs/published_v3/`, `runs/adaptive3_eval_v1/` |
 | 7. Multi-session verdicts | `python aggregate.py` | `runs/defense_rw_v1/aggregate/` |
