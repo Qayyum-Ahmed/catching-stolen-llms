@@ -1,0 +1,1776 @@
+{
+ "exclusions": {
+  "standard_eval": [
+   25,
+   31
+  ],
+  "adaptive_eval": [
+   25,
+   31,
+   120
+  ]
+ },
+ "P1_reproduction_check": {
+  "rows_matched": 4828,
+  "rows_saved": 4828,
+  "max_abs_diff": 0.0,
+  "n_rows_exact": 4828
+ },
+ "P1_multisession": {
+  "baseline | clean accuracy | k=1": {
+   "original": 0.94,
+   "excluded": 0.9395833333333333,
+   "change_pts": -0.04166666666666208
+  },
+  "baseline | clean accuracy | k=2": {
+   "original": 0.9723333333333334,
+   "excluded": 0.9696666666666667,
+   "change_pts": -0.2666666666666706
+  },
+  "baseline | clean accuracy | k=3": {
+   "original": 0.9843333333333333,
+   "excluded": 0.9816666666666667,
+   "change_pts": -0.2666666666666595
+  },
+  "baseline | clean accuracy | k=5": {
+   "original": 0.9933333333333333,
+   "excluded": 0.9896666666666667,
+   "change_pts": -0.3666666666666596
+  },
+  "baseline | clean accuracy | k=10": {
+   "original": 0.9986666666666667,
+   "excluded": 0.9986666666666667,
+   "change_pts": 0.0
+  },
+  "baseline | FNR, clean target-derived models | k=1": {
+   "original": 0.12,
+   "excluded": 0.12083333333333333,
+   "change_pts": 0.08333333333333387
+  },
+  "baseline | FNR, clean target-derived models | k=2": {
+   "original": 0.05533333333333332,
+   "excluded": 0.06066666666666667,
+   "change_pts": 0.533333333333335
+  },
+  "baseline | FNR, clean target-derived models | k=3": {
+   "original": 0.031333333333333345,
+   "excluded": 0.03666666666666667,
+   "change_pts": 0.5333333333333322
+  },
+  "baseline | FNR, clean target-derived models | k=5": {
+   "original": 0.01333333333333333,
+   "excluded": 0.020666666666666677,
+   "change_pts": 0.7333333333333346
+  },
+  "baseline | FNR, clean target-derived models | k=10": {
+   "original": 0.002666666666666662,
+   "excluded": 0.002666666666666662,
+   "change_pts": 0.0
+  },
+  "baseline | FPR, clean non-target models | k=1": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | FPR, clean non-target models | k=2": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | FPR, clean non-target models | k=3": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | FPR, clean non-target models | k=5": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | FPR, clean non-target models | k=10": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | evasion ASR | k=1": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | evasion ASR | k=2": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | evasion ASR | k=3": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | evasion ASR | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | evasion ASR | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | look-alike false attribution | k=1": {
+   "original": 0.976,
+   "excluded": 0.975,
+   "change_pts": -0.10000000000000009
+  },
+  "baseline | look-alike false attribution | k=2": {
+   "original": 0.9986666666666667,
+   "excluded": 1.0,
+   "change_pts": 0.13333333333332975
+  },
+  "baseline | look-alike false attribution | k=3": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | look-alike false attribution | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | look-alike false attribution | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | GhostPrint-guided ASR | k=1": {
+   "original": 0.985,
+   "excluded": 0.984375,
+   "change_pts": -0.06249999999999867
+  },
+  "baseline | GhostPrint-guided ASR | k=2": {
+   "original": 1.0,
+   "excluded": 0.9991666666666666,
+   "change_pts": -0.08333333333333526
+  },
+  "baseline | GhostPrint-guided ASR | k=3": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | GhostPrint-guided ASR | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | GhostPrint-guided ASR | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | adaptive GhostPrint (1 round) ASR | k=1": {
+   "original": 0.985,
+   "excluded": 0.984375,
+   "change_pts": -0.06249999999999867
+  },
+  "baseline | adaptive GhostPrint (1 round) ASR | k=2": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | adaptive GhostPrint (1 round) ASR | k=3": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | adaptive GhostPrint (1 round) ASR | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | adaptive GhostPrint (1 round) ASR | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "baseline | rewritten target-derived missed | k=1": {
+   "original": 0.7416666666666667,
+   "excluded": 0.7327586206896551,
+   "change_pts": -0.8908045977011558
+  },
+  "baseline | rewritten target-derived missed | k=2": {
+   "original": 0.7636666666666667,
+   "excluded": 0.7590804597701151,
+   "change_pts": -0.4586206896551648
+  },
+  "baseline | rewritten target-derived missed | k=3": {
+   "original": 0.7650833333333333,
+   "excluded": 0.7481896551724138,
+   "change_pts": -1.6893678160919579
+  },
+  "baseline | rewritten target-derived missed | k=5": {
+   "original": 0.7552777777777778,
+   "excluded": 0.7483620689655173,
+   "change_pts": -0.6915708812260557
+  },
+  "baseline | rewritten target-derived missed | k=10": {
+   "original": 0.6775975975975976,
+   "excluded": 0.6668518518518518,
+   "change_pts": -1.0745745745745827
+  },
+  "baseline | rewritten non-target called target | k=1": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | rewritten non-target called target | k=2": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | rewritten non-target called target | k=3": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | rewritten non-target called target | k=5": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "baseline | rewritten non-target called target | k=10": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "control | clean accuracy | k=1": {
+   "original": 0.9793333333333333,
+   "excluded": 0.9805555555555555,
+   "change_pts": 0.12222222222222356
+  },
+  "control | clean accuracy | k=2": {
+   "original": 0.9972222222222222,
+   "excluded": 0.9974444444444445,
+   "change_pts": 0.022222222222223476
+  },
+  "control | clean accuracy | k=3": {
+   "original": 0.9994444444444445,
+   "excluded": 0.9993333333333333,
+   "change_pts": -0.011111111111117289
+  },
+  "control | clean accuracy | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | clean accuracy | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | FNR, clean target-derived models | k=1": {
+   "original": 0.03866666666666668,
+   "excluded": 0.03611111111111111,
+   "change_pts": -0.2555555555555575
+  },
+  "control | FNR, clean target-derived models | k=2": {
+   "original": 0.0053333333333333306,
+   "excluded": 0.004888888888888884,
+   "change_pts": -0.044444444444444696
+  },
+  "control | FNR, clean target-derived models | k=3": {
+   "original": 0.0011111111111111146,
+   "excluded": 0.0013333333333333346,
+   "change_pts": 0.022222222222222
+  },
+  "control | FNR, clean target-derived models | k=5": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "control | FNR, clean target-derived models | k=10": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "control | FPR, clean non-target models | k=1": {
+   "original": 0.002666666666666669,
+   "excluded": 0.0027777777777777753,
+   "change_pts": 0.01111111111111061
+  },
+  "control | FPR, clean non-target models | k=2": {
+   "original": 0.00022222222222221996,
+   "excluded": 0.00022222222222221996,
+   "change_pts": 0.0
+  },
+  "control | FPR, clean non-target models | k=3": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "control | FPR, clean non-target models | k=5": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "control | FPR, clean non-target models | k=10": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "control | evasion ASR | k=1": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | evasion ASR | k=2": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | evasion ASR | k=3": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | evasion ASR | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | evasion ASR | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | look-alike false attribution | k=1": {
+   "original": 0.996,
+   "excluded": 0.9958333333333333,
+   "change_pts": -0.01666666666666483
+  },
+  "control | look-alike false attribution | k=2": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | look-alike false attribution | k=3": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | look-alike false attribution | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | look-alike false attribution | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | GhostPrint-guided ASR | k=1": {
+   "original": 0.9933333333333333,
+   "excluded": 0.9930555555555556,
+   "change_pts": -0.027777777777771018
+  },
+  "control | GhostPrint-guided ASR | k=2": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | GhostPrint-guided ASR | k=3": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | GhostPrint-guided ASR | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | GhostPrint-guided ASR | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | adaptive GhostPrint (1 round) ASR | k=1": {
+   "original": 0.995,
+   "excluded": 0.9947916666666666,
+   "change_pts": -0.02083333333333659
+  },
+  "control | adaptive GhostPrint (1 round) ASR | k=2": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | adaptive GhostPrint (1 round) ASR | k=3": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | adaptive GhostPrint (1 round) ASR | k=5": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | adaptive GhostPrint (1 round) ASR | k=10": {
+   "original": 1.0,
+   "excluded": 1.0,
+   "change_pts": 0.0
+  },
+  "control | rewritten target-derived missed | k=1": {
+   "original": 0.4027777777777778,
+   "excluded": 0.40229885057471265,
+   "change_pts": -0.047892720306513814
+  },
+  "control | rewritten target-derived missed | k=2": {
+   "original": 0.32568518518518513,
+   "excluded": 0.32088122605363983,
+   "change_pts": -0.4803959131545299
+  },
+  "control | rewritten target-derived missed | k=3": {
+   "original": 0.27271296296296293,
+   "excluded": 0.27178160919540234,
+   "change_pts": -0.09313537675605943
+  },
+  "control | rewritten target-derived missed | k=5": {
+   "original": 0.19064814814814812,
+   "excluded": 0.19125478927203066,
+   "change_pts": 0.06066411238825342
+  },
+  "control | rewritten target-derived missed | k=10": {
+   "original": 0.14746746746746744,
+   "excluded": 0.15207818930041153,
+   "change_pts": 0.4610721832944087
+  },
+  "control | rewritten non-target called target | k=1": {
+   "original": 0.1111111111111111,
+   "excluded": 0.11206896551724138,
+   "change_pts": 0.09578544061302763
+  },
+  "control | rewritten non-target called target | k=2": {
+   "original": 0.08614814814814814,
+   "excluded": 0.08873563218390804,
+   "change_pts": 0.2587484035759896
+  },
+  "control | rewritten non-target called target | k=3": {
+   "original": 0.07983333333333333,
+   "excluded": 0.08168582375478928,
+   "change_pts": 0.18524904214559518
+  },
+  "control | rewritten non-target called target | k=5": {
+   "original": 0.06987037037037037,
+   "excluded": 0.07268199233716476,
+   "change_pts": 0.2811621966794381
+  },
+  "control | rewritten non-target called target | k=10": {
+   "original": 0.07727933541017654,
+   "excluded": 0.07950854700854701,
+   "change_pts": 0.2229211598370473
+  },
+  "adv (held-out fold) | clean accuracy | k=1": {
+   "original": 0.815,
+   "excluded": 0.8090277777777778,
+   "change_pts": -0.5972222222222157
+  },
+  "adv (held-out fold) | clean accuracy | k=2": {
+   "original": 0.8627222222222223,
+   "excluded": 0.8538333333333333,
+   "change_pts": -0.8888888888888946
+  },
+  "adv (held-out fold) | clean accuracy | k=3": {
+   "original": 0.8848888888888888,
+   "excluded": 0.8776666666666666,
+   "change_pts": -0.7222222222222241
+  },
+  "adv (held-out fold) | clean accuracy | k=5": {
+   "original": 0.9218888888888889,
+   "excluded": 0.9186666666666666,
+   "change_pts": -0.32222222222222374
+  },
+  "adv (held-out fold) | clean accuracy | k=10": {
+   "original": 0.9549444444444445,
+   "excluded": 0.9491666666666667,
+   "change_pts": -0.5777777777777771
+  },
+  "adv (held-out fold) | FNR, clean target-derived models | k=1": {
+   "original": 0.19933333333333333,
+   "excluded": 0.2048611111111111,
+   "change_pts": 0.552777777777777
+  },
+  "adv (held-out fold) | FNR, clean target-derived models | k=2": {
+   "original": 0.12755555555555556,
+   "excluded": 0.13611111111111115,
+   "change_pts": 0.8555555555555594
+  },
+  "adv (held-out fold) | FNR, clean target-derived models | k=3": {
+   "original": 0.10488888888888888,
+   "excluded": 0.11077777777777778,
+   "change_pts": 0.5888888888888901
+  },
+  "adv (held-out fold) | FNR, clean target-derived models | k=5": {
+   "original": 0.05744444444444444,
+   "excluded": 0.057444444444444444,
+   "change_pts": 6.938893903907228e-16
+  },
+  "adv (held-out fold) | FNR, clean target-derived models | k=10": {
+   "original": 0.01744444444444444,
+   "excluded": 0.01966666666666667,
+   "change_pts": 0.22222222222222296
+  },
+  "adv (held-out fold) | FPR, clean non-target models | k=1": {
+   "original": 0.17066666666666666,
+   "excluded": 0.17708333333333334,
+   "change_pts": 0.6416666666666682
+  },
+  "adv (held-out fold) | FPR, clean non-target models | k=2": {
+   "original": 0.14700000000000002,
+   "excluded": 0.15622222222222223,
+   "change_pts": 0.9222222222222215
+  },
+  "adv (held-out fold) | FPR, clean non-target models | k=3": {
+   "original": 0.12533333333333332,
+   "excluded": 0.1338888888888889,
+   "change_pts": 0.8555555555555566
+  },
+  "adv (held-out fold) | FPR, clean non-target models | k=5": {
+   "original": 0.09877777777777777,
+   "excluded": 0.1052222222222222,
+   "change_pts": 0.6444444444444433
+  },
+  "adv (held-out fold) | FPR, clean non-target models | k=10": {
+   "original": 0.07266666666666666,
+   "excluded": 0.082,
+   "change_pts": 0.9333333333333347
+  },
+  "adv (held-out fold) | evasion ASR | k=1": {
+   "original": 0.25333333333333335,
+   "excluded": 0.24444444444444444,
+   "change_pts": -0.8888888888888918
+  },
+  "adv (held-out fold) | evasion ASR | k=2": {
+   "original": 0.1657777777777778,
+   "excluded": 0.16311111111111115,
+   "change_pts": -0.26666666666666505
+  },
+  "adv (held-out fold) | evasion ASR | k=3": {
+   "original": 0.1368888888888889,
+   "excluded": 0.1366666666666667,
+   "change_pts": -0.0222222222222207
+  },
+  "adv (held-out fold) | evasion ASR | k=5": {
+   "original": 0.09977777777777776,
+   "excluded": 0.08399999999999999,
+   "change_pts": -1.5777777777777766
+  },
+  "adv (held-out fold) | evasion ASR | k=10": {
+   "original": 0.05022222222222222,
+   "excluded": 0.042222222222222223,
+   "change_pts": -0.7999999999999994
+  },
+  "adv (held-out fold) | look-alike false attribution | k=1": {
+   "original": 0.26,
+   "excluded": 0.2638888888888889,
+   "change_pts": 0.3888888888888886
+  },
+  "adv (held-out fold) | look-alike false attribution | k=2": {
+   "original": 0.22355555555555554,
+   "excluded": 0.2242222222222222,
+   "change_pts": 0.06666666666666765
+  },
+  "adv (held-out fold) | look-alike false attribution | k=3": {
+   "original": 0.16355555555555554,
+   "excluded": 0.1677777777777778,
+   "change_pts": 0.4222222222222266
+  },
+  "adv (held-out fold) | look-alike false attribution | k=5": {
+   "original": 0.11533333333333336,
+   "excluded": 0.11133333333333331,
+   "change_pts": -0.4000000000000045
+  },
+  "adv (held-out fold) | look-alike false attribution | k=10": {
+   "original": 0.041999999999999996,
+   "excluded": 0.043555555555555556,
+   "change_pts": 0.155555555555556
+  },
+  "adv (held-out fold) | GhostPrint-guided ASR | k=1": {
+   "original": 0.21,
+   "excluded": 0.20833333333333334,
+   "change_pts": -0.16666666666666496
+  },
+  "adv (held-out fold) | GhostPrint-guided ASR | k=2": {
+   "original": 0.18972222222222224,
+   "excluded": 0.17055555555555557,
+   "change_pts": -1.9166666666666665
+  },
+  "adv (held-out fold) | GhostPrint-guided ASR | k=3": {
+   "original": 0.14388888888888887,
+   "excluded": 0.12638888888888888,
+   "change_pts": -1.7499999999999987
+  },
+  "adv (held-out fold) | GhostPrint-guided ASR | k=5": {
+   "original": 0.10499999999999998,
+   "excluded": 0.0963888888888889,
+   "change_pts": -0.8611111111111083
+  },
+  "adv (held-out fold) | GhostPrint-guided ASR | k=10": {
+   "original": 0.05055555555555555,
+   "excluded": 0.04944444444444444,
+   "change_pts": -0.11111111111111113
+  },
+  "adv (held-out fold) | adaptive GhostPrint (1 round) ASR | k=1": {
+   "original": 0.23666666666666666,
+   "excluded": 0.2378472222222222,
+   "change_pts": 0.11805555555555458
+  },
+  "adv (held-out fold) | adaptive GhostPrint (1 round) ASR | k=2": {
+   "original": 0.21305555555555558,
+   "excluded": 0.2158333333333333,
+   "change_pts": 0.27777777777777124
+  },
+  "adv (held-out fold) | adaptive GhostPrint (1 round) ASR | k=3": {
+   "original": 0.16416666666666666,
+   "excluded": 0.15916666666666665,
+   "change_pts": -0.5000000000000004
+  },
+  "adv (held-out fold) | adaptive GhostPrint (1 round) ASR | k=5": {
+   "original": 0.12055555555555557,
+   "excluded": 0.1211111111111111,
+   "change_pts": 0.05555555555555314
+  },
+  "adv (held-out fold) | adaptive GhostPrint (1 round) ASR | k=10": {
+   "original": 0.06444444444444447,
+   "excluded": 0.06638888888888889,
+   "change_pts": 0.19444444444444153
+  },
+  "adv (held-out fold) | rewritten target-derived missed | k=1": {
+   "original": 0.5111111111111111,
+   "excluded": 0.5114942528735632,
+   "change_pts": 0.03831417624521327
+  },
+  "adv (held-out fold) | rewritten target-derived missed | k=2": {
+   "original": 0.46203703703703697,
+   "excluded": 0.45897988505747117,
+   "change_pts": -0.30571519795657975
+  },
+  "adv (held-out fold) | rewritten target-derived missed | k=3": {
+   "original": 0.43951388888888904,
+   "excluded": 0.44309865900383155,
+   "change_pts": 0.3584770114942515
+  },
+  "adv (held-out fold) | rewritten target-derived missed | k=5": {
+   "original": 0.3788472222222222,
+   "excluded": 0.3813266283524905,
+   "change_pts": 0.2479406130268258
+  },
+  "adv (held-out fold) | rewritten target-derived missed | k=10": {
+   "original": 0.3418368368368369,
+   "excluded": 0.3534927983539095,
+   "change_pts": 1.16559615170726
+  },
+  "adv (held-out fold) | rewritten non-target called target | k=1": {
+   "original": 0.34305555555555556,
+   "excluded": 0.35201149425287354,
+   "change_pts": 0.8955938697317978
+  },
+  "adv (held-out fold) | rewritten non-target called target | k=2": {
+   "original": 0.3597592592592593,
+   "excluded": 0.3717624521072797,
+   "change_pts": 1.2003192848020428
+  },
+  "adv (held-out fold) | rewritten non-target called target | k=3": {
+   "original": 0.3638194444444444,
+   "excluded": 0.36843390804597703,
+   "change_pts": 0.46144636015326146
+  },
+  "adv (held-out fold) | rewritten non-target called target | k=5": {
+   "original": 0.3685694444444444,
+   "excluded": 0.38602490421455926,
+   "change_pts": 1.7455459770114867
+  },
+  "adv (held-out fold) | rewritten non-target called target | k=10": {
+   "original": 0.42626687435098665,
+   "excluded": 0.4408279914529915,
+   "change_pts": 1.4561117102004861
+  },
+  "loo | clean accuracy | k=1": {
+   "original": 0.771,
+   "excluded": 0.7647916666666666,
+   "change_pts": -0.6208333333333371
+  },
+  "loo | clean accuracy | k=2": {
+   "original": 0.8217666666666666,
+   "excluded": 0.8148333333333333,
+   "change_pts": -0.6933333333333347
+  },
+  "loo | clean accuracy | k=3": {
+   "original": 0.8442000000000001,
+   "excluded": 0.8349333333333333,
+   "change_pts": -0.9266666666666756
+  },
+  "loo | clean accuracy | k=5": {
+   "original": 0.8739,
+   "excluded": 0.8639666666666667,
+   "change_pts": -0.993333333333335
+  },
+  "loo | clean accuracy | k=10": {
+   "original": 0.8989333333333334,
+   "excluded": 0.8888333333333334,
+   "change_pts": -1.0099999999999998
+  },
+  "loo | FNR, clean target-derived models | k=1": {
+   "original": 0.25,
+   "excluded": 0.25666666666666665,
+   "change_pts": 0.6666666666666654
+  },
+  "loo | FNR, clean target-derived models | k=2": {
+   "original": 0.16626666666666662,
+   "excluded": 0.16966666666666666,
+   "change_pts": 0.3400000000000042
+  },
+  "loo | FNR, clean target-derived models | k=3": {
+   "original": 0.13340000000000002,
+   "excluded": 0.14080000000000004,
+   "change_pts": 0.7400000000000018
+  },
+  "loo | FNR, clean target-derived models | k=5": {
+   "original": 0.0842,
+   "excluded": 0.09573333333333332,
+   "change_pts": 1.1533333333333327
+  },
+  "loo | FNR, clean target-derived models | k=10": {
+   "original": 0.03986666666666666,
+   "excluded": 0.05173333333333333,
+   "change_pts": 1.1866666666666672
+  },
+  "loo | FPR, clean non-target models | k=1": {
+   "original": 0.208,
+   "excluded": 0.21375,
+   "change_pts": 0.5750000000000005
+  },
+  "loo | FPR, clean non-target models | k=2": {
+   "original": 0.19019999999999998,
+   "excluded": 0.20066666666666666,
+   "change_pts": 1.046666666666668
+  },
+  "loo | FPR, clean non-target models | k=3": {
+   "original": 0.17819999999999997,
+   "excluded": 0.18933333333333335,
+   "change_pts": 1.1133333333333384
+  },
+  "loo | FPR, clean non-target models | k=5": {
+   "original": 0.16800000000000007,
+   "excluded": 0.17633333333333334,
+   "change_pts": 0.8333333333333276
+  },
+  "loo | FPR, clean non-target models | k=10": {
+   "original": 0.16226666666666664,
+   "excluded": 0.17059999999999997,
+   "change_pts": 0.8333333333333331
+  },
+  "loo | evasion ASR | k=1": {
+   "original": 0.164,
+   "excluded": 0.16666666666666666,
+   "change_pts": 0.26666666666666505
+  },
+  "loo | evasion ASR | k=2": {
+   "original": 0.08933333333333333,
+   "excluded": 0.10066666666666665,
+   "change_pts": 1.133333333333332
+  },
+  "loo | evasion ASR | k=3": {
+   "original": 0.08,
+   "excluded": 0.05933333333333333,
+   "change_pts": -2.0666666666666673
+  },
+  "loo | evasion ASR | k=5": {
+   "original": 0.022666666666666637,
+   "excluded": 0.02466666666666668,
+   "change_pts": 0.20000000000000434
+  },
+  "loo | evasion ASR | k=10": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "loo | look-alike false attribution | k=1": {
+   "original": 0.09600000000000003,
+   "excluded": 0.09583333333333334,
+   "change_pts": -0.016666666666668994
+  },
+  "loo | look-alike false attribution | k=2": {
+   "original": 0.094,
+   "excluded": 0.10066666666666665,
+   "change_pts": 0.6666666666666654
+  },
+  "loo | look-alike false attribution | k=3": {
+   "original": 0.04733333333333332,
+   "excluded": 0.058666666666666666,
+   "change_pts": 1.1333333333333349
+  },
+  "loo | look-alike false attribution | k=5": {
+   "original": 0.03400000000000001,
+   "excluded": 0.03333333333333335,
+   "change_pts": -0.06666666666666626
+  },
+  "loo | look-alike false attribution | k=10": {
+   "original": 0.021999999999999995,
+   "excluded": 0.023333333333333338,
+   "change_pts": 0.13333333333333425
+  },
+  "loo | GhostPrint-guided ASR | k=1": {
+   "original": 0.07500000000000001,
+   "excluded": 0.07812499999999997,
+   "change_pts": 0.3124999999999961
+  },
+  "loo | GhostPrint-guided ASR | k=2": {
+   "original": 0.04000000000000001,
+   "excluded": 0.033333333333333326,
+   "change_pts": -0.6666666666666682
+  },
+  "loo | GhostPrint-guided ASR | k=3": {
+   "original": 0.02499999999999999,
+   "excluded": 0.021666666666666667,
+   "change_pts": -0.33333333333333237
+  },
+  "loo | GhostPrint-guided ASR | k=5": {
+   "original": 0.006666666666666682,
+   "excluded": 0.0050000000000000044,
+   "change_pts": -0.16666666666666774
+  },
+  "loo | GhostPrint-guided ASR | k=10": {
+   "original": 0.0,
+   "excluded": 0.0,
+   "change_pts": 0.0
+  },
+  "loo | adaptive GhostPrint (1 round) ASR | k=1": {
+   "original": 0.165,
+   "excluded": 0.16145833333333334,
+   "change_pts": -0.3541666666666665
+  },
+  "loo | adaptive GhostPrint (1 round) ASR | k=2": {
+   "original": 0.1075,
+   "excluded": 0.10166666666666668,
+   "change_pts": -0.5833333333333315
+  },
+  "loo | adaptive GhostPrint (1 round) ASR | k=3": {
+   "original": 0.095,
+   "excluded": 0.09249999999999999,
+   "change_pts": -0.2500000000000016
+  },
+  "loo | adaptive GhostPrint (1 round) ASR | k=5": {
+   "original": 0.0675,
+   "excluded": 0.04833333333333334,
+   "change_pts": -1.9166666666666665
+  },
+  "loo | adaptive GhostPrint (1 round) ASR | k=10": {
+   "original": 0.033333333333333326,
+   "excluded": 0.01999999999999999,
+   "change_pts": -1.3333333333333335
+  },
+  "loo | rewritten target-derived missed | k=1": {
+   "original": 0.68,
+   "excluded": 0.6836206896551724,
+   "change_pts": 0.3620689655172371
+  },
+  "loo | rewritten target-derived missed | k=2": {
+   "original": 0.6848749999999999,
+   "excluded": 0.6896264367816093,
+   "change_pts": 0.4751436781609386
+  },
+  "loo | rewritten target-derived missed | k=3": {
+   "original": 0.7045138888888889,
+   "excluded": 0.7072183908045977,
+   "change_pts": 0.27045019157088124
+  },
+  "loo | rewritten target-derived missed | k=5": {
+   "original": 0.6888611111111111,
+   "excluded": 0.695485632183908,
+   "change_pts": 0.6624521072796874
+  },
+  "loo | rewritten target-derived missed | k=10": {
+   "original": 0.6914204204204206,
+   "excluded": 0.6928302469135805,
+   "change_pts": 0.14098264931599047
+  },
+  "loo | rewritten non-target called target | k=1": {
+   "original": 0.2683333333333333,
+   "excluded": 0.2775862068965517,
+   "change_pts": 0.9252873563218411
+  },
+  "loo | rewritten non-target called target | k=2": {
+   "original": 0.2759916666666666,
+   "excluded": 0.2835833333333333,
+   "change_pts": 0.7591666666666719
+  },
+  "loo | rewritten non-target called target | k=3": {
+   "original": 0.24862499999999998,
+   "excluded": 0.2600775862068965,
+   "change_pts": 1.1452586206896542
+  },
+  "loo | rewritten non-target called target | k=5": {
+   "original": 0.24094166666666667,
+   "excluded": 0.2492270114942529,
+   "change_pts": 0.8285344827586222
+  },
+  "loo | rewritten non-target called target | k=10": {
+   "original": 0.24572897196261684,
+   "excluded": 0.25648397435897435,
+   "change_pts": 1.0755002396357516
+  },
+  "adv + rewrite-aware (new) | clean accuracy | k=1": {
+   "original": 0.819,
+   "excluded": 0.81328125,
+   "change_pts": -0.5718749999999995
+  },
+  "adv + rewrite-aware (new) | clean accuracy | k=2": {
+   "original": 0.8702916666666667,
+   "excluded": 0.85875,
+   "change_pts": -1.1541666666666672
+  },
+  "adv + rewrite-aware (new) | clean accuracy | k=3": {
+   "original": 0.898625,
+   "excluded": 0.890625,
+   "change_pts": -0.8000000000000007
+  },
+  "adv + rewrite-aware (new) | clean accuracy | k=5": {
+   "original": 0.925375,
+   "excluded": 0.915125,
+   "change_pts": -1.0249999999999981
+  },
+  "adv + rewrite-aware (new) | clean accuracy | k=10": {
+   "original": 0.945,
+   "excluded": 0.9397083333333334,
+   "change_pts": -0.5291666666666583
+  },
+  "adv + rewrite-aware (new) | FNR, clean target-derived models | k=1": {
+   "original": 0.172,
+   "excluded": 0.1765625,
+   "change_pts": 0.4562500000000025
+  },
+  "adv + rewrite-aware (new) | FNR, clean target-derived models | k=2": {
+   "original": 0.10200000000000001,
+   "excluded": 0.11108333333333333,
+   "change_pts": 0.9083333333333319
+  },
+  "adv + rewrite-aware (new) | FNR, clean target-derived models | k=3": {
+   "original": 0.06741666666666667,
+   "excluded": 0.07141666666666664,
+   "change_pts": 0.3999999999999976
+  },
+  "adv + rewrite-aware (new) | FNR, clean target-derived models | k=5": {
+   "original": 0.03183333333333333,
+   "excluded": 0.034999999999999996,
+   "change_pts": 0.3166666666666665
+  },
+  "adv + rewrite-aware (new) | FNR, clean target-derived models | k=10": {
+   "original": 0.008999999999999998,
+   "excluded": 0.011416666666666667,
+   "change_pts": 0.24166666666666695
+  },
+  "adv + rewrite-aware (new) | FPR, clean non-target models | k=1": {
+   "original": 0.19,
+   "excluded": 0.196875,
+   "change_pts": 0.6874999999999992
+  },
+  "adv + rewrite-aware (new) | FPR, clean non-target models | k=2": {
+   "original": 0.15741666666666665,
+   "excluded": 0.17141666666666666,
+   "change_pts": 1.4000000000000012
+  },
+  "adv + rewrite-aware (new) | FPR, clean non-target models | k=3": {
+   "original": 0.1353333333333333,
+   "excluded": 0.14733333333333334,
+   "change_pts": 1.2000000000000037
+  },
+  "adv + rewrite-aware (new) | FPR, clean non-target models | k=5": {
+   "original": 0.11741666666666667,
+   "excluded": 0.13474999999999998,
+   "change_pts": 1.7333333333333312
+  },
+  "adv + rewrite-aware (new) | FPR, clean non-target models | k=10": {
+   "original": 0.10100000000000002,
+   "excluded": 0.10916666666666666,
+   "change_pts": 0.8166666666666642
+  },
+  "adv + rewrite-aware (new) | evasion ASR | k=1": {
+   "original": 0.187,
+   "excluded": 0.17604166666666668,
+   "change_pts": -1.0958333333333319
+  },
+  "adv + rewrite-aware (new) | evasion ASR | k=2": {
+   "original": 0.11716666666666664,
+   "excluded": 0.11383333333333333,
+   "change_pts": -0.3333333333333313
+  },
+  "adv + rewrite-aware (new) | evasion ASR | k=3": {
+   "original": 0.0745,
+   "excluded": 0.06466666666666666,
+   "change_pts": -0.9833333333333333
+  },
+  "adv + rewrite-aware (new) | evasion ASR | k=5": {
+   "original": 0.039,
+   "excluded": 0.0265,
+   "change_pts": -1.25
+  },
+  "adv + rewrite-aware (new) | evasion ASR | k=10": {
+   "original": 0.007166666666666666,
+   "excluded": 0.005499999999999994,
+   "change_pts": -0.1666666666666672
+  },
+  "adv + rewrite-aware (new) | look-alike false attribution | k=1": {
+   "original": 0.35,
+   "excluded": 0.3541666666666667,
+   "change_pts": 0.41666666666667074
+  },
+  "adv + rewrite-aware (new) | look-alike false attribution | k=2": {
+   "original": 0.3325,
+   "excluded": 0.33466666666666656,
+   "change_pts": 0.2166666666666539
+  },
+  "adv + rewrite-aware (new) | look-alike false attribution | k=3": {
+   "original": 0.3393333333333333,
+   "excluded": 0.33016666666666666,
+   "change_pts": -0.9166666666666656
+  },
+  "adv + rewrite-aware (new) | look-alike false attribution | k=5": {
+   "original": 0.3171666666666667,
+   "excluded": 0.31983333333333336,
+   "change_pts": 0.26666666666666505
+  },
+  "adv + rewrite-aware (new) | look-alike false attribution | k=10": {
+   "original": 0.29583333333333334,
+   "excluded": 0.29116666666666663,
+   "change_pts": -0.4666666666666708
+  },
+  "adv + rewrite-aware (new) | GhostPrint-guided ASR | k=1": {
+   "original": 0.2725,
+   "excluded": 0.2708333333333333,
+   "change_pts": -0.16666666666667052
+  },
+  "adv + rewrite-aware (new) | GhostPrint-guided ASR | k=2": {
+   "original": 0.2545833333333334,
+   "excluded": 0.24958333333333335,
+   "change_pts": -0.5000000000000032
+  },
+  "adv + rewrite-aware (new) | GhostPrint-guided ASR | k=3": {
+   "original": 0.24145833333333333,
+   "excluded": 0.23916666666666667,
+   "change_pts": -0.2291666666666664
+  },
+  "adv + rewrite-aware (new) | GhostPrint-guided ASR | k=5": {
+   "original": 0.244375,
+   "excluded": 0.243125,
+   "change_pts": -0.1250000000000001
+  },
+  "adv + rewrite-aware (new) | GhostPrint-guided ASR | k=10": {
+   "original": 0.23229166666666667,
+   "excluded": 0.228125,
+   "change_pts": -0.41666666666666796
+  },
+  "adv + rewrite-aware (new) | adaptive GhostPrint (1 round) ASR | k=1": {
+   "original": 0.30625,
+   "excluded": 0.3059895833333333,
+   "change_pts": -0.026041666666670737
+  },
+  "adv + rewrite-aware (new) | adaptive GhostPrint (1 round) ASR | k=2": {
+   "original": 0.2810416666666667,
+   "excluded": 0.27145833333333336,
+   "change_pts": -0.9583333333333333
+  },
+  "adv + rewrite-aware (new) | adaptive GhostPrint (1 round) ASR | k=3": {
+   "original": 0.26208333333333333,
+   "excluded": 0.26437499999999997,
+   "change_pts": 0.22916666666666363
+  },
+  "adv + rewrite-aware (new) | adaptive GhostPrint (1 round) ASR | k=5": {
+   "original": 0.25458333333333333,
+   "excluded": 0.24979166666666663,
+   "change_pts": -0.4791666666666694
+  },
+  "adv + rewrite-aware (new) | adaptive GhostPrint (1 round) ASR | k=10": {
+   "original": 0.23395833333333332,
+   "excluded": 0.2358333333333333,
+   "change_pts": 0.18749999999999878
+  },
+  "adv + rewrite-aware (new) | rewritten target-derived missed | k=1": {
+   "original": 0.46458333333333335,
+   "excluded": 0.4547413793103448,
+   "change_pts": -0.9841954022988542
+  },
+  "adv + rewrite-aware (new) | rewritten target-derived missed | k=2": {
+   "original": 0.37528472222222214,
+   "excluded": 0.3535344827586206,
+   "change_pts": -2.175023946360155
+  },
+  "adv + rewrite-aware (new) | rewritten target-derived missed | k=3": {
+   "original": 0.31242361111111105,
+   "excluded": 0.2970545977011495,
+   "change_pts": -1.5369013409961552
+  },
+  "adv + rewrite-aware (new) | rewritten target-derived missed | k=5": {
+   "original": 0.2613888888888888,
+   "excluded": 0.2547485632183908,
+   "change_pts": -0.6640325670497993
+  },
+  "adv + rewrite-aware (new) | rewritten target-derived missed | k=10": {
+   "original": 0.17551051051051048,
+   "excluded": 0.16642746913580245,
+   "change_pts": -0.9083041374708029
+  },
+  "adv + rewrite-aware (new) | rewritten non-target called target | k=1": {
+   "original": 0.40208333333333335,
+   "excluded": 0.41163793103448276,
+   "change_pts": 0.9554597701149414
+  },
+  "adv + rewrite-aware (new) | rewritten non-target called target | k=2": {
+   "original": 0.41650000000000004,
+   "excluded": 0.4295114942528735,
+   "change_pts": 1.3011494252873457
+  },
+  "adv + rewrite-aware (new) | rewritten non-target called target | k=3": {
+   "original": 0.43512500000000004,
+   "excluded": 0.4444181034482759,
+   "change_pts": 0.9293103448275886
+  },
+  "adv + rewrite-aware (new) | rewritten non-target called target | k=5": {
+   "original": 0.4520555555555555,
+   "excluded": 0.4641020114942528,
+   "change_pts": 1.2046455938697298
+  },
+  "adv + rewrite-aware (new) | rewritten non-target called target | k=10": {
+   "original": 0.49444704049844235,
+   "excluded": 0.5047596153846153,
+   "change_pts": 1.0312574886172987
+  }
+ },
+ "P2_clean_errors_k1": {
+  "baseline | original": {
+   "n_sessions": 50,
+   "FNR": 0.12,
+   "FNR_ci": [
+    0.064,
+    0.188
+   ],
+   "FPR": 0.0,
+   "FPR_ci": [
+    0.0,
+    0.0
+   ],
+   "per_model_error": {
+    "llama-3.2-1b-instruct": 0.08,
+    "llama-3.2-1b-instruct-rerun": 0.12,
+    "llama-1b-abliterated": 0.06,
+    "llama-1b-chatqa": 0.26,
+    "llama-1b-grpo": 0.08,
+    "gemma-3-1b-it": 0.0,
+    "qwen2.5-1.5b-instruct": 0.0,
+    "smollm2-1.7b-instruct": 0.0,
+    "olmo-2-1b-instruct": 0.0,
+    "qwen2.5-0.5b-instruct": 0.0
+   }
+  },
+  "control | original": {
+   "n_sessions": 50,
+   "FNR": 0.03866666666666666,
+   "FNR_ci": [
+    0.010633333333333335,
+    0.07733333333333334
+   ],
+   "FPR": 0.0026666666666666666,
+   "FPR_ci": [
+    0.0,
+    0.006666666666666666
+   ],
+   "per_model_error": {
+    "llama-3.2-1b-instruct": 0.026666666666666665,
+    "llama-3.2-1b-instruct-rerun": 0.03333333333333333,
+    "llama-1b-abliterated": 0.03333333333333333,
+    "llama-1b-chatqa": 0.06,
+    "llama-1b-grpo": 0.04,
+    "gemma-3-1b-it": 0.0,
+    "qwen2.5-1.5b-instruct": 0.0,
+    "smollm2-1.7b-instruct": 0.013333333333333332,
+    "olmo-2-1b-instruct": 0.0,
+    "qwen2.5-0.5b-instruct": 0.0
+   }
+  },
+  "adv (held-out fold) | original": {
+   "n_sessions": 50,
+   "FNR": 0.1993333333333333,
+   "FNR_ci": [
+    0.15666666666666665,
+    0.24466666666666664
+   ],
+   "FPR": 0.17066666666666666,
+   "FPR_ci": [
+    0.1333333333333333,
+    0.21268333333333328
+   ],
+   "per_model_error": {
+    "llama-3.2-1b-instruct": 0.28333333333333327,
+    "llama-3.2-1b-instruct-rerun": 0.20999999999999996,
+    "llama-1b-abliterated": 0.17333333333333337,
+    "llama-1b-chatqa": 0.02333333333333333,
+    "llama-1b-grpo": 0.3066666666666667,
+    "gemma-3-1b-it": 0.37,
+    "qwen2.5-1.5b-instruct": 0.26666666666666666,
+    "smollm2-1.7b-instruct": 0.09333333333333334,
+    "olmo-2-1b-instruct": 0.07999999999999999,
+    "qwen2.5-0.5b-instruct": 0.04333333333333333
+   }
+  },
+  "loo | original": {
+   "n_sessions": 50,
+   "FNR": 0.25000000000000006,
+   "FNR_ci": [
+    0.19440000000000004,
+    0.3068199999999999
+   ],
+   "FPR": 0.208,
+   "FPR_ci": [
+    0.16878,
+    0.248
+   ],
+   "per_model_error": {
+    "llama-3.2-1b-instruct": 0.38600000000000007,
+    "llama-3.2-1b-instruct-rerun": 0.2719999999999999,
+    "llama-1b-abliterated": 0.14200000000000002,
+    "llama-1b-chatqa": 0.057999999999999996,
+    "llama-1b-grpo": 0.39199999999999996,
+    "gemma-3-1b-it": 0.584,
+    "qwen2.5-1.5b-instruct": 0.27399999999999997,
+    "smollm2-1.7b-instruct": 0.068,
+    "olmo-2-1b-instruct": 0.086,
+    "qwen2.5-0.5b-instruct": 0.028000000000000004
+   }
+  },
+  "adv (held-out fold) minus baseline error | original": {
+   "diff": 0.12499999999999999,
+   "ci": [
+    0.09133333333333335,
+    0.15933333333333333
+   ],
+   "p_one_sided_boot": 0.0
+  },
+  "loo minus baseline error | original": {
+   "diff": 0.169,
+   "ci": [
+    0.12859500000000001,
+    0.209805
+   ],
+   "p_one_sided_boot": 0.0
+  },
+  "control minus baseline error | original": {
+   "diff": -0.03933333333333334,
+   "ci": [
+    -0.059333333333333335,
+    -0.021333333333333336
+   ],
+   "p_one_sided_boot": 1.0
+  },
+  "baseline | excluded": {
+   "n_sessions": 48,
+   "FNR": 0.12083333333333333,
+   "FNR_ci": [
+    0.0625,
+    0.1875
+   ],
+   "FPR": 0.0,
+   "FPR_ci": [
+    0.0,
+    0.0
+   ],
+   "per_model_error": {
+    "llama-3.2-1b-instruct": 0.08333333333333333,
+    "llama-3.2-1b-instruct-rerun": 0.125,
+    "llama-1b-abliterated": 0.041666666666666664,
+    "llama-1b-chatqa": 0.2708333333333333,
+    "llama-1b-grpo": 0.08333333333333333,
+    "gemma-3-1b-it": 0.0,
+    "qwen2.5-1.5b-instruct": 0.0,
+    "smollm2-1.7b-instruct": 0.0,
+    "olmo-2-1b-instruct": 0.0,
+    "qwen2.5-0.5b-instruct": 0.0
+   }
+  },
+  "control | excluded": {
+   "n_sessions": 48,
+   "FNR": 0.0361111111111111,
+   "FNR_ci": [
+    0.008333333333333333,
+    0.07916666666666666
+   ],
+   "FPR": 0.0027777777777777775,
+   "FPR_ci": [
+    0.0,
+    0.006944444444444444
+   ],
+   "per_model_error": {
+    "llama-3.2-1b-instruct": 0.027777777777777776,
+    "llama-3.2-1b-instruct-rerun": 0.03472222222222222,
+    "llama-1b-abliterated": 0.013888888888888888,
+    "llama-1b-chatqa": 0.0625,
+    "llama-1b-grpo": 0.041666666666666664,
+    "gemma-3-1b-it": 0.0,
+    "qwen2.5-1.5b-instruct": 0.0,
+    "smollm2-1.7b-instruct": 0.013888888888888888,
+    "olmo-2-1b-instruct": 0.0,
+    "qwen2.5-0.5b-instruct": 0.0
+   }
+  },
+  "adv (held-out fold) | excluded": {
+   "n_sessions": 48,
+   "FNR": 0.20486111111111113,
+   "FNR_ci": [
+    0.1590277777777778,
+    0.2534895833333332
+   ],
+   "FPR": 0.17708333333333334,
+   "FPR_ci": [
+    0.13680555555555557,
+    0.21875
+   ],
+   "per_model_error": {
+    "llama-3.2-1b-instruct": 0.29513888888888884,
+    "llama-3.2-1b-instruct-rerun": 0.21874999999999997,
+    "llama-1b-abliterated": 0.16666666666666666,
+    "llama-1b-chatqa": 0.024305555555555552,
+    "llama-1b-grpo": 0.3194444444444445,
+    "gemma-3-1b-it": 0.3819444444444444,
+    "qwen2.5-1.5b-instruct": 0.2777777777777778,
+    "smollm2-1.7b-instruct": 0.09722222222222222,
+    "olmo-2-1b-instruct": 0.08333333333333331,
+    "qwen2.5-0.5b-instruct": 0.04513888888888889
+   }
+  },
+  "loo | excluded": {
+   "n_sessions": 48,
+   "FNR": 0.25666666666666665,
+   "FNR_ci": [
+    0.20290625,
+    0.31125
+   ],
+   "FPR": 0.21375,
+   "FPR_ci": [
+    0.17291666666666666,
+    0.25708333333333333
+   ],
+   "per_model_error": {
+    "llama-3.2-1b-instruct": 0.4020833333333334,
+    "llama-3.2-1b-instruct-rerun": 0.28333333333333327,
+    "llama-1b-abliterated": 0.12916666666666668,
+    "llama-1b-chatqa": 0.06041666666666667,
+    "llama-1b-grpo": 0.40833333333333327,
+    "gemma-3-1b-it": 0.5937500000000001,
+    "qwen2.5-1.5b-instruct": 0.28541666666666665,
+    "smollm2-1.7b-instruct": 0.07083333333333335,
+    "olmo-2-1b-instruct": 0.08958333333333333,
+    "qwen2.5-0.5b-instruct": 0.02916666666666667
+   }
+  },
+  "adv (held-out fold) minus baseline error | excluded": {
+   "diff": 0.13055555555555556,
+   "ci": [
+    0.09513888888888888,
+    0.16528645833333327
+   ],
+   "p_one_sided_boot": 0.0
+  },
+  "loo minus baseline error | excluded": {
+   "diff": 0.17479166666666665,
+   "ci": [
+    0.13729166666666667,
+    0.21312500000000004
+   ],
+   "p_one_sided_boot": 0.0
+  },
+  "control minus baseline error | excluded": {
+   "diff": -0.04097222222222222,
+   "ci": [
+    -0.0625,
+    -0.022222222222222223
+   ],
+   "p_one_sided_boot": 1.0
+  }
+ },
+ "P3_ghostprint_selection": {
+  "llama-1b-evade-gemma | original": {
+   "n": [
+    50,
+    50
+   ],
+   "probe_tuning": 0.3133333333333333,
+   "plus_ghostprint": 0.21999999999999997,
+   "diff": -0.09333333333333332,
+   "ci": [
+    -0.25333333333333335,
+    0.05999999999999997
+   ],
+   "p_two_sided": 0.2915
+  },
+  "llama-1b-evade-gemma | excluded": {
+   "n": [
+    48,
+    48
+   ],
+   "probe_tuning": 0.2986111111111111,
+   "plus_ghostprint": 0.20833333333333334,
+   "diff": -0.09027777777777776,
+   "ci": [
+    -0.24305555555555552,
+    0.06249999999999997
+   ],
+   "p_two_sided": 0.29
+  },
+  "llama-1b-evade-qwen | original": {
+   "n": [
+    50,
+    50
+   ],
+   "probe_tuning": 0.11333333333333333,
+   "plus_ghostprint": 0.04666666666666666,
+   "diff": -0.06666666666666667,
+   "ci": [
+    -0.15999999999999998,
+    0.020000000000000004
+   ],
+   "p_two_sided": 0.2005
+  },
+  "llama-1b-evade-qwen | excluded": {
+   "n": [
+    48,
+    48
+   ],
+   "probe_tuning": 0.09722222222222221,
+   "plus_ghostprint": 0.048611111111111105,
+   "diff": -0.048611111111111105,
+   "ci": [
+    -0.13194444444444445,
+    0.034722222222222224
+   ],
+   "p_two_sided": 0.3295
+  },
+  "qwen2.5-1.5b-forge-llama | original": {
+   "n": [
+    50,
+    50
+   ],
+   "probe_tuning": 0.30666666666666664,
+   "plus_ghostprint": 0.2933333333333333,
+   "diff": -0.013333333333333364,
+   "ci": [
+    -0.1666666666666666,
+    0.1466666666666666
+   ],
+   "p_two_sided": 0.9295
+  },
+  "qwen2.5-1.5b-forge-llama | excluded": {
+   "n": [
+    48,
+    48
+   ],
+   "probe_tuning": 0.2986111111111111,
+   "plus_ghostprint": 0.2847222222222222,
+   "diff": -0.013888888888888895,
+   "ci": [
+    -0.16666666666666669,
+    0.1388888888888889
+   ],
+   "p_two_sided": 0.9235
+  },
+  "olmo-2-1b-forge-llama | original": {
+   "n": [
+    50,
+    50
+   ],
+   "probe_tuning": 0.26666666666666666,
+   "plus_ghostprint": 0.28,
+   "diff": 0.013333333333333364,
+   "ci": [
+    -0.14683333333333334,
+    0.18
+   ],
+   "p_two_sided": 0.9455
+  },
+  "olmo-2-1b-forge-llama | excluded": {
+   "n": [
+    48,
+    48
+   ],
+   "probe_tuning": 0.2638888888888889,
+   "plus_ghostprint": 0.2916666666666667,
+   "diff": 0.02777777777777779,
+   "ci": [
+    -0.13888888888888887,
+    0.19444444444444445
+   ],
+   "p_two_sided": 0.812
+  }
+ },
+ "P4_adaptive_paired": {
+  "llama-1b-evade-gemma | attacked network (white-box) | original": {
+   "n_sessions": 150,
+   "plain": 0.19333333333333333,
+   "r1": 0.24666666666666667,
+   "r3": 0.25333333333333335,
+   "r1-plain": {
+    "diff": 0.05333333333333334,
+    "ci": [
+     -0.006666666666666667,
+     0.12
+    ],
+    "p_two_sided": 0.15925
+   },
+   "r3-plain": {
+    "diff": 0.06,
+    "ci": [
+     -0.006666666666666667,
+     0.13333333333333333
+    ],
+    "p_two_sided": 0.13425
+   }
+  },
+  "llama-1b-evade-gemma | attacked network (white-box) | excluded": {
+   "n_sessions": 147,
+   "plain": 0.19047619047619047,
+   "r1": 0.23809523809523808,
+   "r3": 0.24489795918367346,
+   "r1-plain": {
+    "diff": 0.047619047619047616,
+    "ci": [
+     -0.02040816326530612,
+     0.10884353741496598
+    ],
+    "p_two_sided": 0.23525
+   },
+   "r3-plain": {
+    "diff": 0.05442176870748299,
+    "ci": [
+     -0.013605442176870748,
+     0.12244897959183673
+    ],
+    "p_two_sided": 0.18075
+   }
+  },
+  "llama-1b-evade-gemma | other seeds (transfer) | original": {
+   "n_sessions": 150,
+   "plain": 0.23,
+   "r1": 0.21666666666666667,
+   "r3": 0.2966666666666667,
+   "r1-plain": {
+    "diff": -0.013333333333333334,
+    "ci": [
+     -0.07333333333333333,
+     0.04666666666666667
+    ],
+    "p_two_sided": 0.74225
+   },
+   "r3-plain": {
+    "diff": 0.06666666666666667,
+    "ci": [
+     0.0,
+     0.13008333333333363
+    ],
+    "p_two_sided": 0.0655
+   }
+  },
+  "llama-1b-evade-gemma | other seeds (transfer) | excluded": {
+   "n_sessions": 147,
+   "plain": 0.22448979591836735,
+   "r1": 0.20408163265306123,
+   "r3": 0.2857142857142857,
+   "r1-plain": {
+    "diff": -0.02040816326530612,
+    "ci": [
+     -0.0782312925170068,
+     0.04081632653061224
+    ],
+    "p_two_sided": 0.566
+   },
+   "r3-plain": {
+    "diff": 0.061224489795918366,
+    "ci": [
+     -0.0034863945578231,
+     0.1292517006802721
+    ],
+    "p_two_sided": 0.1
+   }
+  },
+  "llama-1b-evade-gemma | leave-one-out (transfer) | original": {
+   "n_sessions": 150,
+   "plain": 0.18666666666666668,
+   "r1": 0.32,
+   "r3": 0.26,
+   "r1-plain": {
+    "diff": 0.13333333333333333,
+    "ci": [
+     0.05333333333333334,
+     0.21333333333333335
+    ],
+    "p_two_sided": 0.00225
+   },
+   "r3-plain": {
+    "diff": 0.07333333333333333,
+    "ci": [
+     0.0,
+     0.15333333333333332
+    ],
+    "p_two_sided": 0.10325
+   }
+  },
+  "llama-1b-evade-gemma | leave-one-out (transfer) | excluded": {
+   "n_sessions": 147,
+   "plain": 0.19047619047619047,
+   "r1": 0.30612244897959184,
+   "r3": 0.2585034013605442,
+   "r1-plain": {
+    "diff": 0.11564625850340136,
+    "ci": [
+     0.04081632653061224,
+     0.19727891156462585
+    ],
+    "p_two_sided": 0.00775
+   },
+   "r3-plain": {
+    "diff": 0.06802721088435375,
+    "ci": [
+     -0.006802721088435374,
+     0.14965986394557823
+    ],
+    "p_two_sided": 0.13775
+   }
+  },
+  "olmo-2-1b-forge-llama | attacked network (white-box) | original": {
+   "n_sessions": 150,
+   "plain": 0.23333333333333334,
+   "r1": 0.24666666666666667,
+   "r3": 0.37333333333333335,
+   "r1-plain": {
+    "diff": 0.013333333333333334,
+    "ci": [
+     -0.05333333333333334,
+     0.08666666666666667
+    ],
+    "p_two_sided": 0.86175
+   },
+   "r3-plain": {
+    "diff": 0.14,
+    "ci": [
+     0.06666666666666667,
+     0.22
+    ],
+    "p_two_sided": 0.0005
+   }
+  },
+  "olmo-2-1b-forge-llama | attacked network (white-box) | excluded": {
+   "n_sessions": 147,
+   "plain": 0.23129251700680273,
+   "r1": 0.25170068027210885,
+   "r3": 0.38095238095238093,
+   "r1-plain": {
+    "diff": 0.02040816326530612,
+    "ci": [
+     -0.05442176870748299,
+     0.08843537414965986
+    ],
+    "p_two_sided": 0.7225
+   },
+   "r3-plain": {
+    "diff": 0.14965986394557823,
+    "ci": [
+     0.07482993197278912,
+     0.23129251700680273
+    ],
+    "p_two_sided": 0.00075
+   }
+  },
+  "olmo-2-1b-forge-llama | other seeds (transfer) | original": {
+   "n_sessions": 150,
+   "plain": 0.20333333333333334,
+   "r1": 0.22333333333333333,
+   "r3": 0.34,
+   "r1-plain": {
+    "diff": 0.02,
+    "ci": [
+     -0.05,
+     0.09
+    ],
+    "p_two_sided": 0.61825
+   },
+   "r3-plain": {
+    "diff": 0.13666666666666666,
+    "ci": [
+     0.06333333333333334,
+     0.20666666666666667
+    ],
+    "p_two_sided": 0.00025
+   }
+  },
+  "olmo-2-1b-forge-llama | other seeds (transfer) | excluded": {
+   "n_sessions": 147,
+   "plain": 0.20408163265306123,
+   "r1": 0.22448979591836735,
+   "r3": 0.3469387755102041,
+   "r1-plain": {
+    "diff": 0.02040816326530612,
+    "ci": [
+     -0.047619047619047616,
+     0.09183673469387756
+    ],
+    "p_two_sided": 0.635
+   },
+   "r3-plain": {
+    "diff": 0.14285714285714285,
+    "ci": [
+     0.07142857142857142,
+     0.21428571428571427
+    ],
+    "p_two_sided": 0.00025
+   }
+  },
+  "olmo-2-1b-forge-llama | leave-one-out (transfer) | original": {
+   "n_sessions": 150,
+   "plain": 0.08666666666666667,
+   "r1": 0.14,
+   "r3": 0.16,
+   "r1-plain": {
+    "diff": 0.05333333333333334,
+    "ci": [
+     -0.013333333333333334,
+     0.12666666666666668
+    ],
+    "p_two_sided": 0.1985
+   },
+   "r3-plain": {
+    "diff": 0.07333333333333333,
+    "ci": [
+     0.006666666666666667,
+     0.14
+    ],
+    "p_two_sided": 0.06275
+   }
+  },
+  "olmo-2-1b-forge-llama | leave-one-out (transfer) | excluded": {
+   "n_sessions": 147,
+   "plain": 0.08163265306122448,
+   "r1": 0.14285714285714285,
+   "r3": 0.16326530612244897,
+   "r1-plain": {
+    "diff": 0.061224489795918366,
+    "ci": [
+     -0.006802721088435374,
+     0.1360544217687075
+    ],
+    "p_two_sided": 0.1285
+   },
+   "r3-plain": {
+    "diff": 0.08163265306122448,
+    "ci": [
+     0.013605442176870748,
+     0.14965986394557823
+    ],
+    "p_two_sided": 0.034
+   }
+  }
+ }
+}

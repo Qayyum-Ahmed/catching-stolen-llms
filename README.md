@@ -44,7 +44,7 @@ The code was written before the report's terminology was fixed. Names map as fol
 | `agp-*`, `agp3-*` | adaptive GhostPrint, 1 round / 3 rounds |
 | rewrite filter, `rewrite_*` | output rewriting (exploratory) |
 | `baseline` network | vanilla LLMmap |
-| `control` network | retrained on the same data without adversarial pairs |
+| `control` network | clean-only retrained network: same procedure, but with no attacked examples and no attack-specific pairs (not an isolated pair-sampling ablation) |
 | `advA`, `advB` networks | hardened network, held-out fold (trained on one fold of attacks, tested on the other) |
 | `loo_<attack>` networks | hardened network, leave-one-out (trained on 9 attacks, tested on the 10th) |
 | session / prompt setup | session: the 8 probe queries under one prompt configuration |
@@ -99,6 +99,7 @@ Needs only the e5 embedder and LLMmap (no LLM weights).
 .venv/bin/python analysis/stats_errors_and_attacks.py               # FNR / FPR, CIs, significance
 .venv/bin/python analysis/stats_adaptive_paired.py                  # paired tests for adaptive rounds
 .venv/bin/python analysis/closed_set_accuracy.py                    # LLMmap's original 52-model task
+.venv/bin/python analysis/sensitivity_overlap.py                    # excludes eval configs that match a training config
 ```
 
 Each fingerprint network takes 6–10 minutes to train on a laptop GPU (367–615 s on Apple MPS).
@@ -115,7 +116,8 @@ Each fingerprint network takes 6–10 minutes to train on a laptop GPU (367–61
 | 6. Adaptive GhostPrint, rounds 2–3; 150 test sessions | `bash scripts/run_adaptive_gp_3rounds.sh` | `runs/published_v3/`, `runs/adaptive3_eval_v1/` |
 | 7. Multi-session verdicts | `python aggregate.py` | `runs/defense_rw_v1/aggregate/` |
 | 8. Utility (WildBench) of 4 attack models and their originals | `python utility.py all --config configs/utility_wildbench_512.yaml` | `runs/utility_wildbench_v2_512/` |
-| 9. Statistics and closed-set accuracy | the three `analysis/` scripts above | `runs/feedback_v1/`, `runs/defense_rw_v1/original_task.json` |
+| 9. Statistics and closed-set accuracy | `analysis/stats_errors_and_attacks.py`, `stats_adaptive_paired.py`, `closed_set_accuracy.py` | `runs/feedback_v1/`, `runs/defense_rw_v1/original_task.json` |
+| 10. Prompt-configuration overlap sensitivity | `analysis/sensitivity_overlap.py` | `runs/sensitivity_overlap_v1/` |
 
 Step 8 is the only step that calls an external service: answers are scored by an LLM judge
 (`claude -p`, Claude Sonnet) with WildBench's official template. The judgments are included in
@@ -132,7 +134,9 @@ Step 8 is the only step that calls an external service: answers are scored by an
 | Adaptive GhostPrint, paired tests per scoring network | `runs/feedback_v1/results2.json`, `runs/published_v3/report.md` |
 | GhostPrint selection and output rewriting | `runs/published_attacks_v1/report.md`, `runs/defense_rw_v1/report.md` |
 | Utility per model (WB-Score before / after, paired CI) | `runs/utility_wildbench_v2_512/report.md` |
-| Closed-set accuracy on LLMmap's 52 models | `runs/defense_rw_v1/original_task.json` |
+| Closed-set accuracy on LLMmap's 52 models (nearest-mean identification; LLMmap's test split was also the validation split for early stopping, so this is not an untouched test) | `runs/defense_rw_v1/original_task.json` |
+| Overlap sensitivity: original vs excluded, all metrics and tests | `runs/sensitivity_overlap_v1/summary.md`, `results.json` |
+| Status of the statistical audit and of experiments not yet run | `ANALYSIS_STATUS.md` |
 
 Runs named `*_v1` that are superseded by a `*_v2` run (`llama32_1b_population_v1`,
 `llama32_1b_attacks_v1`, `utility_wildbench_v1`) and `llama_vs_gemma_v1` (a first exploratory run) are
