@@ -142,6 +142,27 @@ Runs named `*_v1` that are superseded by a `*_v2` run (`llama32_1b_population_v1
 `llama32_1b_attacks_v1`, `utility_wildbench_v1`) and `llama_vs_gemma_v1` (a first exploratory run) are
 kept for completeness and are not used in the report.
 
+## Overnight analyses (2026-12-08)
+
+Statistical audit, threshold calibration, hardening ablation and unseen non-target models: results and exact numbers in
+`OVERNIGHT_RESULTS.md`; status in `ANALYSIS_STATUS.md`. Scripts in `overnight/` (run from the repo root, after the fast
+path above):
+
+```bash
+python overnight/overnight_cache.py                      # fingerprint cache for all existing networks
+python overnight/overnight_audit.py && python overnight/overnight_audit_report.py
+python overnight/overnight_threshold.py
+python overnight/analysis_ablation_validate.py           # before training the ablation
+python defense.py train --config configs/hardening_ablation_v1.yaml --only advA advB
+python overnight/overnight_cache.py --ablation
+python overnight/overnight_ablation.py
+python runs/unseen_negatives_v1/download.py              # pinned revisions -> models/unseen/
+python run.py collect --config configs/unseen_negatives.yaml --only tinyllama-1.1b-chat h2o-danube3-500m-chat stablelm-2-1.6b-chat
+python overnight/overnight_unseen_embed.py tinyllama-1.1b-chat h2o-danube3-500m-chat stablelm-2-1.6b-chat
+python overnight/overnight_cache.py --ablation --unseen tinyllama-1.1b-chat h2o-danube3-500m-chat stablelm-2-1.6b-chat
+python overnight/overnight_unseen.py
+```
+
 ## Third-party work
 
 - **LLMmap** (MIT): probe queries, prompt configurations, pretrained network and dataset, used

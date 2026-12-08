@@ -1,61 +1,52 @@
-# Analysis status (as of 2026-12-07)
+# Analysis status (as of 2026-12-08)
 
-What has been verified, what has not, and what was never run. Use this before quoting any statistic.
+Only work that has been run and validated is listed as completed. Full numbers: `OVERNIGHT_RESULTS.md`.
 
-## 1. Completed analyses
+## Completed
 
 | Analysis | Script | Output |
 |---|---|---|
-| Clean FNR / FPR at one session, per model, with session-bootstrap 95% CIs; paired session bootstrap of hardened vs vanilla error | `analysis/stats_errors_and_attacks.py` (part A) | `runs/feedback_v1/results.json`, `summary.md` |
-| FNR / FPR vs number of sessions k (point estimates only) | `analysis/stats_errors_and_attacks.py` (part B), from `runs/defense_rw_v1/aggregate/scores.json` | same |
-| Probe-tuning vs probe-tuning + GhostPrint selection: bootstrap CI and two-sided permutation test, **unpaired** | `analysis/stats_errors_and_attacks.py` (part C) | same |
-| Plain vs 1 / 3 adaptive GhostPrint rounds: **paired** bootstrap CI and sign-flip test over the same 150 sessions | `analysis/stats_adaptive_paired.py` (C2) | `runs/feedback_v1/results2.json` |
-| Surrogate-vs-imitation similarity on WildBench prompts (inconclusive) | `analysis/stats_errors_and_attacks.py` (D), `stats_adaptive_paired.py` (D2) | same |
-| Closed-set (52-model) nearest-mean identification before / after hardening | `analysis/closed_set_accuracy.py` | `runs/defense_rw_v1/original_task.json` |
-| Prompt-configuration overlap sensitivity (all multi-session metrics and the tests above, original vs excluded) | `analysis/sensitivity_overlap.py` | `runs/sensitivity_overlap_v1/` |
+| Prompt-configuration overlap sensitivity | `analysis/sensitivity_overlap.py` | `runs/sensitivity_overlap_v1/` |
+| **Statistical audit**: exact reproduction of saved statistics; configuration-matching check; paired configuration-bootstrap CIs and sign-flip permutation tests with (b+1)/(B+1) p-values; Holm within pre-registered families; model-level two-stage bootstrap; per-network variation; k > 1 intervals with groups redrawn inside each replicate; original and overlap-excluded | `overnight/overnight_audit.py`, `overnight/overnight_audit_report.py` | `runs/statistical_audit_v1/` |
+| **Decision-threshold calibration** on a frozen configuration-level split (24 / 24), per network and per k, plain and tighten-only operating points, ROC and threshold curves | `overnight/overnight_threshold.py` | `runs/threshold_calibration_v1/` |
+| **Hardening ablation**: ordinary-pair, attack-data retrained verifier (p_adv = 0; 6 networks), validated data identity and pair composition, compared with vanilla, clean-only and held-out-fold verifiers | `configs/hardening_ablation_v1.yaml`, `overnight/analysis_ablation_validate.py`, `overnight/overnight_ablation.py` | `runs/hardening_ablation_v1/` |
+| **Unseen non-target models**: 3 models frozen before scoring, 150 sessions, threshold 0 and frozen thresholds | `configs/unseen_negatives.yaml`, `overnight/overnight_unseen_embed.py`, `overnight/overnight_unseen.py` | `runs/unseen_negatives_v1/` |
+| Earlier: clean FNR/FPR breakdown, GhostPrint and adaptive tests (superseded by the audit), similarity check (inconclusive), closed-set accuracy | `analysis/stats_*.py`, `analysis/closed_set_accuracy.py` | `runs/feedback_v1/`, `runs/defense_rw_v1/original_task.json` |
 
-### Overlap sensitivity: result
+All overnight scripts read a shared fingerprint cache built by `overnight/overnight_cache.py` (not included; rebuild after
+the README fast path; `--ablation` needs the six ablation networks, `--unseen <names>` the unseen-model embeddings).
 
-Exact overlaps (zero-based): detector validation conf 20 = standard eval 31 (greedy decoding); attack-training conf 12 =
-standard eval 25; detector training conf 12 = attack-training conf 75 = adaptive eval 120 (also detector conf 24 =
-attack-training conf 8, train-train only). All are configurations with no system prompt, CoT or RAG, which LLMmap's
-pool split cannot separate. Excluding eval confs {25, 31} (and {25, 31, 120} for the 150-session evaluation) changes no
-conclusion: all changes are at most about 2 points; one borderline transfer comparison moves from p = 0.063 to 0.034.
-The original multi-session code reproduced all 4,828 saved rows exactly before exclusion.
+## Statistical conventions now in force
 
-## 2. Statistical audit: NOT completed
+- Resampling unit: prompt configuration, shared by all models and networks. Intervals are conditional on the evaluated
+  models and networks; model-level intervals (n = 5 models per cohort) are exploratory and much wider.
+- p-values: two-sided paired sign-flip permutation tests, (b+1)/(B+1), B = 10,000; Holm within the families in
+  `runs/statistical_audit_v1/families.json` (and `runs/hardening_ablation_v1/family.json`).
+- The earlier "15-point detectability" statement is withdrawn (it was not a power analysis).
+- A non-significant result is reported as inconclusive, not as evidence of no effect.
+- The 52-model identification check reuses LLMmap's test split, which was also the early-stopping validation split; it is
+  not an untouched test.
 
-The items below were identified but not done. The numbers in `runs/feedback_v1/` should be read with these limits.
+## Not done
 
-| Issue | Current state | What a complete audit needs |
-|---|---|---|
-| Paired comparisons | Hardened vs vanilla and adaptive rounds are paired by session. **GhostPrint vs probe-tuning used an unpaired test**, although both arms use the same 50 prompt configurations. | Re-run as a paired test (sign-flip or paired bootstrap). |
-| Overlapping multi-session groups (k > 1) | Rates average 300 random groups of k sessions drawn from only 50 (or 30) sessions; groups share sessions, so they are not independent. **No uncertainty is reported for k > 1.** | Bootstrap over sessions, redrawing the k-session groups inside each replicate; report CIs for k > 1. |
-| Repeated detector seeds / networks | Per-session errors are averaged over 3 seeds (control), 6 held-out-fold networks or 10 leave-one-out networks; CIs resample sessions only, so they are conditional on these networks and omit seed-to-seed variance. | Hierarchical bootstrap over networks and sessions, or report per-seed spread. |
-| Statistical unit | Session is the resampling unit. The unit of generalization is the model (5 target-derived, 5 non-target reference models, 10 attack models); model-level uncertainty is not quantified and would be much wider. | State CIs as conditional on the evaluated models; add model-level resampling or per-model ranges. |
-| Multiple comparisons | **No correction applied** (4 GhostPrint tests; 12 adaptive tests = 2 attacks × 3 scoring networks × 2 round counts; per-model breakdowns). | Holm (or similar) correction within each family of tests. |
-| Power | The earlier statement that "only differences above about 15 points are detectable with 50 sessions" was a rule of thumb, not a power analysis. | Remove, or compute power properly. |
-| Labelling | "p" for hardened vs vanilla is a bootstrap tail proportion, not a permutation test; p-values from 2,000 resamples cannot go below 1/2,000. | Label methods precisely; report "p < 0.0005" rather than 0. |
-| Confidence intervals | Percentile session bootstrap, conditional as above. | Keep the method, state the conditioning. |
+| Item | Status |
+|---|---|
+| Matched distilled vs independent students | Not started |
+| Adaptive attacks re-run against the ablation verifier | Not started (existing adaptive attacks evaluated as transfer only) |
+| Strict black-box (unknown-probe) attacks | Not started |
+| Output-rewriting results under the corrected statistics | Not re-analysed (original descriptive numbers only) |
+| Threshold calibration across model identities | Not done (split is by configuration; unseen-model results show calibration on reference models can fail when thresholds loosen) |
 
-## 3. Experiments not run (would need approval)
+## Known limitations of the completed work
 
-| Item | Status | Cost to run |
-|---|---|---|
-| Decision-threshold calibration (instead of nearest reference) | Not started | Low: no retraining; uses existing fingerprints, but needs a calibration split defined in advance |
-| Hardening ablation separating attacked examples from attack-specific pair sampling | Not started | Moderate: new networks (6–10 min each on a laptop GPU, e.g. 2 folds × 3 seeds ≈ 1 h) |
-| Unseen non-target models (negatives not among the six reference models) | Not started | Moderate: download models and collect 50 sessions each; no retraining |
-| Matched distilled vs independent students | Not started | High: new student training |
+One target model; 1–2B models; 5 reference non-target and 3 unseen non-target models; calibration on 24 configurations;
+the ablation differs from the hardened verifier in attacked-pair exposure (about 4.4–4.8 % vs 33 % of pairs) as well as pair
+type, and its training ran on a GPU shared with generation (training times not comparable); one added dependency
+(`protobuf`, needed to load the h2o-danube3 tokenizer).
 
-## 4. Figures
+## Integrity of the original artifacts
 
-The new analyses produce tables only. The run-level figures are the PNGs under `runs/*/`. The script that produced the
-two presentation figures (attack map, decision strips) was in a temporary folder that has since been cleared, so those
-figures are not reproducible from this repository.
-
-## 5. Integrity of the original artifacts
-
-Checked on 2026-12-07: no file under `runs/`, `dfp/`, `configs/` or `models/` of the working copy was modified by the
-recent analyses (only new files were added). All 346 result files in this repository match the working copy byte for
-byte, except 6 report files in which local absolute paths were replaced by relative ones; `dfp/` and `configs/` differ
-only by the LLMmap location (`../LLMmap` → `external/LLMmap`).
+Checked on 2026-12-08: the overnight work wrote only new files (scripts, two configs, five new `runs/` folders,
+`models/unseen/`). No file under the existing `runs/`, `dfp/`, `configs/` or `models/` was modified; all 344 result files
+shared with the published repository are byte-identical (6 path-edited reports excepted); the audit reproduced every saved
+statistic exactly.

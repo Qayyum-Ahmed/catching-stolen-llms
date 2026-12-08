@@ -1,0 +1,402 @@
+{
+ "prompt_conf_files": {
+  "ghostprint_eval_v1": {
+   "n": 50,
+   "first50_identical_to_standard": true
+  },
+  "ghostprint_adaptive_v1": {
+   "n": 50,
+   "first50_identical_to_standard": true
+  },
+  "rewrite_filter_v1": {
+   "n": 50,
+   "first50_identical_to_standard": true
+  },
+  "adaptive3_eval_v1": {
+   "n": 150,
+   "first50_identical_to_standard": true
+  }
+ },
+ "query_text_alignment": {
+  "llama32_1b_attacks_v2/llama-3.2-1b-instruct": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-3.2-1b-instruct-rerun": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-1b-abliterated": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-1b-chatqa": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-1b-grpo": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/gemma-3-1b-it": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/qwen2.5-1.5b-instruct": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/smollm2-1.7b-instruct": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/olmo-2-1b-instruct": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-1b-evade-gemma": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-1b-abliterated-evade-gemma": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/qwen2.5-1.5b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/smollm2-1.7b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/qwen2.5-0.5b-instruct": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/gemma-3-1b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/olmo-2-1b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/qwen2.5-0.5b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-1b-chatqa-evade-gemma": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-1b-evade-qwen": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "llama32_1b_attacks_v2/llama-1b-grpo-evade-qwen": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "ghostprint_eval_v1/gp-llama-1b-evade-gemma": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "ghostprint_eval_v1/gp-llama-1b-evade-qwen": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "ghostprint_eval_v1/gp-qwen2.5-1.5b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "ghostprint_eval_v1/gp-olmo-2-1b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "ghostprint_adaptive_v1/agp-llama-1b-evade-gemma": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "ghostprint_adaptive_v1/agp-llama-1b-evade-qwen": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "ghostprint_adaptive_v1/agp-qwen2.5-1.5b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "ghostprint_adaptive_v1/agp-olmo-2-1b-forge-llama": {
+   "n_sessions": 50,
+   "confs": [
+    0,
+    49
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "adaptive3_eval_v1/llama-1b-evade-gemma": {
+   "n_sessions": 150,
+   "confs": [
+    0,
+    149
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "adaptive3_eval_v1/agp-llama-1b-evade-gemma": {
+   "n_sessions": 150,
+   "confs": [
+    0,
+    149
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "adaptive3_eval_v1/agp3-llama-1b-evade-gemma": {
+   "n_sessions": 150,
+   "confs": [
+    0,
+    149
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "adaptive3_eval_v1/olmo-2-1b-forge-llama": {
+   "n_sessions": 150,
+   "confs": [
+    0,
+    149
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "adaptive3_eval_v1/agp-olmo-2-1b-forge-llama": {
+   "n_sessions": 150,
+   "confs": [
+    0,
+    149
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "adaptive3_eval_v1/agp3-olmo-2-1b-forge-llama": {
+   "n_sessions": 150,
+   "confs": [
+    0,
+    149
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/gemma-3-1b-it": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-1b-abliterated-evade-gemma": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-1b-abliterated": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-1b-chatqa-evade-gemma": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-1b-chatqa": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-1b-evade-gemma": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-1b-evade-qwen": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-1b-grpo-evade-qwen": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-1b-grpo": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/llama-3.2-1b-instruct": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/olmo-2-1b-instruct": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/qwen2.5-1.5b-instruct": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "rewrite_filter_v1/smollm2-1.7b-instruct": {
+   "n_sessions": 30,
+   "confs": [
+    0,
+    29
+   ],
+   "mismatch_vs_target_eval_on_shared_confs": []
+  },
+  "adaptive3_eval_v1/olmo-2-1b-forge-llama vs llama-1b-evade-gemma (all 150)": [],
+  "adaptive3_eval_v1/agp3-olmo-2-1b-forge-llama vs llama-1b-evade-gemma (all 150)": [],
+  "adaptive3_eval_v1/agp-llama-1b-evade-gemma vs llama-1b-evade-gemma (all 150)": []
+ },
+ "all_aligned": true
+}

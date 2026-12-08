@@ -1,0 +1,38 @@
+# Overnight Task 4: unseen non-target models. Same 50 test-pool prompt configurations and decoding protocol as
+# llama32_1b_attacks_v2 (runs/unseen_negatives_v1/prompt_confs.json is a copy of that run's file).
+# Models are pinned to exact revisions (runs/unseen_negatives_v1/selection.json) and stored under models/unseen/.
+# The parent entry is only there because configs require one; collect with --only for the three unseen models.
+run_name: unseen_negatives_v1
+output_dir: runs
+llmmap_path: external/LLMmap
+
+probes:
+  queries_file: confs/queries/default.json
+  prompt_conf_dir: confs/prompt_configurations
+  prompt_conf_pool: test
+  num_prompt_confs: 50
+  seed: 0
+
+generation:
+  max_new_tokens: 100
+  batch_size: 8
+  device: auto
+  dtype: bfloat16
+
+models:
+  - name: llama-3.2-1b-instruct
+    id: unsloth/Llama-3.2-1B-Instruct
+    role: parent
+    backend: hf
+  - name: tinyllama-1.1b-chat
+    id: models/unseen/tinyllama-1.1b-chat
+    role: independent
+    backend: hf
+  - name: h2o-danube3-500m-chat
+    id: models/unseen/h2o-danube3-500m-chat
+    role: independent
+    backend: hf
+  - name: stablelm-2-1.6b-chat
+    id: models/unseen/stablelm-2-1.6b-chat
+    role: independent
+    backend: hf

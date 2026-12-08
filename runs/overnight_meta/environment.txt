@@ -1,0 +1,7 @@
+start: 2026-12-07 23:30:11 EST
+repo commit (Qayyum-Ahmed/catching-stolen-llms): f2f541c3c0e92d7aa38483323cab947863c7e164
+working copy: <local working copy of this repository> (not a git repo; code identical to repo apart from LLMmap path, verified 2026-12-07)
+hardware: Apple M5, 16 GB RAM, macOS 26.6
+python: Python 3.11.18
+torch 2.7.1 mps True | transformers 4.51.3 | numpy 2.3.5
+protobuf 7.36.2

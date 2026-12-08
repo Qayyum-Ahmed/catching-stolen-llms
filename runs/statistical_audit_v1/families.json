@@ -1,0 +1,8 @@
+{
+ "written_at": "2026-12-07 23:34:26",
+ "note": "Families fixed before any corrected significance was computed. Holm is applied within each family, separately for the original and the overlap-excluded analysis.",
+ "F_clean": "hardened/control minus vanilla, k=1, on clean FNR and clean FPR: {control, held-out-fold, leave-one-out} x {FNR, FPR} (6 tests)",
+ "F_attack": "hardened/control minus vanilla, k=1, on evasion ASR and look-alike false attribution: {control, held-out-fold, leave-one-out} x {ASR, LA} (6 tests)",
+ "F_ghostprint": "GhostPrint-guided minus plain probe-tuning, held-out-fold verifier (3 seeds, held-out fold), k=1, paired by configuration: 4 attacks (4 tests)",
+ "F_adaptive": "adaptive rounds minus plain, k=1, paired over the 150 extended configurations: 2 attacks x {guiding network, other seeds, leave-one-out} x {1 round, 3 rounds} (12 tests)"
+}

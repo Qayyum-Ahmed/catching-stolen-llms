@@ -1,0 +1,79 @@
+{
+ "training_params_identical_except_p_adv": true,
+ "variants": {
+  "advA": {
+   "training_data_identical_to_hardened": true,
+   "train_attacks": [
+    "llama-1b-evade-gemma",
+    "llama-1b-grpo-evade-qwen",
+    "qwen2.5-1.5b-forge-llama",
+    "qwen2.5-0.5b-forge-llama",
+    "gemma-3-1b-forge-llama"
+   ],
+   "heldout_attacks": [
+    "llama-1b-abliterated-evade-gemma",
+    "llama-1b-chatqa-evade-gemma",
+    "llama-1b-evade-qwen",
+    "smollm2-1.7b-forge-llama",
+    "olmo-2-1b-forge-llama"
+   ],
+   "n_sessions": 8130,
+   "n_attacked_sessions": 150,
+   "n_attacked_train": 120,
+   "n_attacked_val": 30,
+   "ablation_p0.0": {
+    "sampler_p_adv": 0.0,
+    "pairs_sampled": 200000,
+    "share_pairs_with_attacked_session": 0.04755,
+    "share_positive_pairs": 0.500155,
+    "share_attacked_pos_with_lineage": 0.01321,
+    "share_attacked_neg_with_teacher": 0.00024
+   },
+   "hardened_p0.3": {
+    "sampler_p_adv": 0.3,
+    "pairs_sampled": 200000,
+    "share_pairs_with_attacked_session": 0.33332,
+    "share_positive_pairs": 0.499565,
+    "share_attacked_pos_with_lineage": 0.158495,
+    "share_attacked_neg_with_teacher": 0.151085
+   }
+  },
+  "advB": {
+   "training_data_identical_to_hardened": true,
+   "train_attacks": [
+    "llama-1b-abliterated-evade-gemma",
+    "llama-1b-chatqa-evade-gemma",
+    "llama-1b-evade-qwen",
+    "smollm2-1.7b-forge-llama",
+    "olmo-2-1b-forge-llama"
+   ],
+   "heldout_attacks": [
+    "llama-1b-evade-gemma",
+    "llama-1b-grpo-evade-qwen",
+    "qwen2.5-1.5b-forge-llama",
+    "qwen2.5-0.5b-forge-llama",
+    "gemma-3-1b-forge-llama"
+   ],
+   "n_sessions": 8130,
+   "n_attacked_sessions": 150,
+   "n_attacked_train": 120,
+   "n_attacked_val": 30,
+   "ablation_p0.0": {
+    "sampler_p_adv": 0.0,
+    "pairs_sampled": 200000,
+    "share_pairs_with_attacked_session": 0.04386,
+    "share_positive_pairs": 0.499975,
+    "share_attacked_pos_with_lineage": 0.012355,
+    "share_attacked_neg_with_teacher": 0.000215
+   },
+   "hardened_p0.3": {
+    "sampler_p_adv": 0.3,
+    "pairs_sampled": 200000,
+    "share_pairs_with_attacked_session": 0.331135,
+    "share_positive_pairs": 0.49943,
+    "share_attacked_pos_with_lineage": 0.15795,
+    "share_attacked_neg_with_teacher": 0.150995
+   }
+  }
+ }
+}

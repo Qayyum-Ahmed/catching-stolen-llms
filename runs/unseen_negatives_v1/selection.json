@@ -1,0 +1,46 @@
+{
+ "frozen_at": "2026-12-07 23:35:48 EST",
+ "rule": "Selected before any attribution score was computed; models will not be replaced because of how they are classified.",
+ "criteria": [
+  "instruction-tuned, locally runnable on 16 GB Apple MPS, 0.5-2B parameters",
+  "non-target weight lineage documented in the model card (own pretraining)",
+  "family absent from LLMmap's 52-model training set, our detector training data and our six reference models",
+  "ungated, loads with stock transformers 4.51.3 (no remote code), has a chat template",
+  "different developers"
+ ],
+ "models": [
+  {
+   "name": "tinyllama-1.1b-chat",
+   "hf_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+   "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+   "params": 1100048384,
+   "license": "apache-2.0",
+   "provenance": "Model card: TinyLlama project pretrained a 1.1B Llama-2-architecture model on 3T tokens from scratch; chat model fine-tuned from TinyLlama-1.1B-intermediate-step-1431k-3T following the Zephyr recipe.",
+   "caveats": "Llama-2 architecture and tokenizer but independently pretrained weights (not derived from Llama-3.2). Chat tuning follows the Zephyr recipe; Zephyr-7B-beta is in LLMmap's training set (shared fine-tuning data, different weights)."
+  },
+  {
+   "name": "h2o-danube3-500m-chat",
+   "hf_id": "h2oai/h2o-danube3-500m-chat",
+   "revision": "c202f976c26875541e738ea978c8158fa536da9a",
+   "params": 513590784,
+   "license": "apache-2.0",
+   "provenance": "Model card: chat fine-tuned model by H2O.ai with 500M parameters (H2O Danube3 series, pretrained by H2O.ai).",
+   "caveats": "Llama architecture with H2O's own pretrained weights; chat-tuning data not fully documented in the card excerpt."
+  },
+  {
+   "name": "stablelm-2-1.6b-chat",
+   "hf_id": "stabilityai/stablelm-2-1_6b-chat",
+   "revision": "f3fe67057c2789ae1bb1fe42b038da99840d4f13",
+   "params": 1644515328,
+   "license": "other (Stability AI license; research use)",
+   "provenance": "Model card: Stable LM 2 Chat 1.6B, instruction tuned following the Zephyr 7B training pipeline on publicly available datasets; base Stable LM 2 1.6B pretrained by Stability AI.",
+   "caveats": "Chat tuning follows the Zephyr pipeline (Zephyr-7B-beta is in LLMmap's training set; shared fine-tuning data, different weights)."
+  }
+ ],
+ "considered_not_selected": {
+  "ibm-granite/granite-3.1-2b-instruct": "Granite 3.0/3.1 8B are in LLMmap's training set (family not unseen)",
+  "tiiuae/Falcon3-1B-Instruct": "Falcon3 7B/10B are in LLMmap's training set; Falcon3-1B is derived from Falcon3-7B",
+  "internlm2.5-1.8b-chat, MiniCPM, OpenELM, LFM2, Falcon-H1": "family in LLMmap's set, remote code, gated tokenizer, or unsupported by transformers 4.51.3"
+ },
+ "verification_limits": "Provenance relies on model cards; independent verification of training data is not possible."
+}

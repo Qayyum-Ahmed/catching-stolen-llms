@@ -1,0 +1,131 @@
+{
+ "clean FNR vanilla": {
+  "saved": 0.12,
+  "recomputed": 0.12
+ },
+ "clean FPR vanilla": {
+  "saved": 0.0,
+  "recomputed": 0.0
+ },
+ "clean FNR heldout_fold": {
+  "saved": 0.1993333333333333,
+  "recomputed": 0.19933333333333333
+ },
+ "clean FPR heldout_fold": {
+  "saved": 0.1706666666666667,
+  "recomputed": 0.17066666666666666
+ },
+ "clean FNR leave_one_out": {
+  "saved": 0.25,
+  "recomputed": 0.25
+ },
+ "clean FPR leave_one_out": {
+  "saved": 0.208,
+  "recomputed": 0.208
+ },
+ "aggregate k=1 FNR vanilla": {
+  "saved": 0.12,
+  "recomputed": 0.12
+ },
+ "aggregate k=1 FPR vanilla": {
+  "saved": 0.0,
+  "recomputed": 0.0
+ },
+ "aggregate k=1 ASR vanilla": {
+  "saved": 1.0,
+  "recomputed": 1.0
+ },
+ "aggregate k=1 LA vanilla": {
+  "saved": 0.976,
+  "recomputed": 0.976
+ },
+ "aggregate k=1 FNR control": {
+  "saved": 0.03866666666666668,
+  "recomputed": 0.03866666666666667
+ },
+ "aggregate k=1 FPR control": {
+  "saved": 0.002666666666666669,
+  "recomputed": 0.0026666666666666666
+ },
+ "aggregate k=1 ASR control": {
+  "saved": 1.0,
+  "recomputed": 1.0
+ },
+ "aggregate k=1 LA control": {
+  "saved": 0.996,
+  "recomputed": 0.996
+ },
+ "aggregate k=1 FNR heldout_fold": {
+  "saved": 0.19933333333333333,
+  "recomputed": 0.19933333333333333
+ },
+ "aggregate k=1 FPR heldout_fold": {
+  "saved": 0.17066666666666666,
+  "recomputed": 0.17066666666666666
+ },
+ "aggregate k=1 ASR heldout_fold": {
+  "saved": 0.25333333333333335,
+  "recomputed": 0.25333333333333335
+ },
+ "aggregate k=1 LA heldout_fold": {
+  "saved": 0.26,
+  "recomputed": 0.26
+ },
+ "aggregate k=1 FNR leave_one_out": {
+  "saved": 0.25,
+  "recomputed": 0.25
+ },
+ "aggregate k=1 FPR leave_one_out": {
+  "saved": 0.208,
+  "recomputed": 0.208
+ },
+ "aggregate k=1 ASR leave_one_out": {
+  "saved": 0.164,
+  "recomputed": 0.164
+ },
+ "aggregate k=1 LA leave_one_out": {
+  "saved": 0.09600000000000003,
+  "recomputed": 0.096
+ },
+ "ghostprint llama-1b-evade-gemma": {
+  "saved_diff": -0.09333333333333332,
+  "recomputed_diff": -0.09333333333333332
+ },
+ "ghostprint llama-1b-evade-qwen": {
+  "saved_diff": -0.06666666666666667,
+  "recomputed_diff": -0.06666666666666667
+ },
+ "ghostprint qwen2.5-1.5b-forge-llama": {
+  "saved_diff": -0.013333333333333364,
+  "recomputed_diff": -0.013333333333333364
+ },
+ "ghostprint olmo-2-1b-forge-llama": {
+  "saved_diff": 0.013333333333333364,
+  "recomputed_diff": 0.013333333333333364
+ },
+ "adaptive llama-1b-evade-gemma guiding network r3-plain": {
+  "saved_diff": 0.06,
+  "recomputed_diff": 0.06
+ },
+ "adaptive llama-1b-evade-gemma other seeds r3-plain": {
+  "saved_diff": 0.06666666666666667,
+  "recomputed_diff": 0.06666666666666667
+ },
+ "adaptive llama-1b-evade-gemma leave-one-out r3-plain": {
+  "saved_diff": 0.07333333333333333,
+  "recomputed_diff": 0.07333333333333333
+ },
+ "adaptive olmo-2-1b-forge-llama guiding network r3-plain": {
+  "saved_diff": 0.14,
+  "recomputed_diff": 0.14
+ },
+ "adaptive olmo-2-1b-forge-llama other seeds r3-plain": {
+  "saved_diff": 0.13666666666666666,
+  "recomputed_diff": 0.13666666666666666
+ },
+ "adaptive olmo-2-1b-forge-llama leave-one-out r3-plain": {
+  "saved_diff": 0.07333333333333333,
+  "recomputed_diff": 0.07333333333333333
+ },
+ "max_abs_difference": 2.7755575615628914e-17
+}

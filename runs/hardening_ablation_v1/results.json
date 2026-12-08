@@ -1,0 +1,2039 @@
+{
+ "rates_k1": {
+  "original | vanilla | FNR": {
+   "rate_pct": 12.0,
+   "n_cells": 5,
+   "n_configs": 50,
+   "ci95_pct": [
+    6.4,
+    18.400000000000002
+   ]
+  },
+  "original | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "n_cells": 5,
+   "n_configs": 50,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "n_cells": 5,
+   "n_configs": 50,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | vanilla | LA": {
+   "rate_pct": 97.60000000000001,
+   "n_cells": 5,
+   "n_configs": 50,
+   "ci95_pct": [
+    94.79999999999998,
+    99.6
+   ]
+  },
+  "original | vanilla | GhostPrint-guided": {
+   "rate_pct": 98.5,
+   "n_cells": 4,
+   "n_configs": 50,
+   "ci95_pct": [
+    96.0,
+    100.0
+   ]
+  },
+  "original | vanilla | adaptive GhostPrint (1 round, transfer)": {
+   "rate_pct": 98.5,
+   "n_cells": 4,
+   "n_configs": 50,
+   "ci95_pct": [
+    96.0,
+    100.0
+   ]
+  },
+  "original | vanilla | clean accuracy": {
+   "rate_pct": 94.0
+  },
+  "original | control | FNR": {
+   "rate_pct": 3.8666666666666667,
+   "n_cells": 15,
+   "n_configs": 50,
+   "ci95_pct": [
+    0.9333333333333335,
+    7.866666666666668
+   ]
+  },
+  "original | control | FPR": {
+   "rate_pct": 0.26666666666666666,
+   "n_cells": 15,
+   "n_configs": 50,
+   "ci95_pct": [
+    0.0,
+    0.6666666666666667
+   ]
+  },
+  "original | control | ASR": {
+   "rate_pct": 100.0,
+   "n_cells": 15,
+   "n_configs": 50,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | control | LA": {
+   "rate_pct": 99.6,
+   "n_cells": 15,
+   "n_configs": 50,
+   "ci95_pct": [
+    98.93333333333334,
+    100.0
+   ]
+  },
+  "original | control | GhostPrint-guided": {
+   "rate_pct": 99.33333333333334,
+   "n_cells": 12,
+   "n_configs": 50,
+   "ci95_pct": [
+    98.16666666666666,
+    100.0
+   ]
+  },
+  "original | control | adaptive GhostPrint (1 round, transfer)": {
+   "rate_pct": 99.5,
+   "n_cells": 12,
+   "n_configs": 50,
+   "ci95_pct": [
+    98.66666666666666,
+    100.0
+   ]
+  },
+  "original | control | clean accuracy": {
+   "rate_pct": 97.93333333333334
+  },
+  "original | ablation | FNR": {
+   "rate_pct": 13.93333333333333,
+   "n_cells": 30,
+   "n_configs": 50,
+   "ci95_pct": [
+    10.999999999999998,
+    16.999999999999996
+   ]
+  },
+  "original | ablation | FPR": {
+   "rate_pct": 15.466666666666667,
+   "n_cells": 30,
+   "n_configs": 50,
+   "ci95_pct": [
+    12.333333333333334,
+    18.73333333333333
+   ]
+  },
+  "original | ablation | ASR": {
+   "rate_pct": 29.46666666666667,
+   "n_cells": 15,
+   "n_configs": 50,
+   "ci95_pct": [
+    24.800000000000004,
+    34.13333333333333
+   ]
+  },
+  "original | ablation | LA": {
+   "rate_pct": 47.33333333333333,
+   "n_cells": 15,
+   "n_configs": 50,
+   "ci95_pct": [
+    42.13333333333334,
+    52.400000000000006
+   ]
+  },
+  "original | ablation | GhostPrint-guided": {
+   "rate_pct": 36.666666666666664,
+   "n_cells": 12,
+   "n_configs": 50,
+   "ci95_pct": [
+    32.5,
+    40.833333333333336
+   ]
+  },
+  "original | ablation | adaptive GhostPrint (1 round, transfer)": {
+   "rate_pct": 39.833333333333336,
+   "n_cells": 12,
+   "n_configs": 50,
+   "ci95_pct": [
+    35.99999999999999,
+    43.833333333333336
+   ]
+  },
+  "original | ablation | clean accuracy": {
+   "rate_pct": 85.3
+  },
+  "original | heldout_fold | FNR": {
+   "rate_pct": 19.933333333333334,
+   "n_cells": 30,
+   "n_configs": 50,
+   "ci95_pct": [
+    15.533333333333331,
+    24.599999999999998
+   ]
+  },
+  "original | heldout_fold | FPR": {
+   "rate_pct": 17.066666666666663,
+   "n_cells": 30,
+   "n_configs": 50,
+   "ci95_pct": [
+    13.200000000000001,
+    21.0
+   ]
+  },
+  "original | heldout_fold | ASR": {
+   "rate_pct": 25.33333333333333,
+   "n_cells": 15,
+   "n_configs": 50,
+   "ci95_pct": [
+    19.333333333333332,
+    31.333333333333336
+   ]
+  },
+  "original | heldout_fold | LA": {
+   "rate_pct": 26.0,
+   "n_cells": 15,
+   "n_configs": 50,
+   "ci95_pct": [
+    20.133333333333333,
+    32.13333333333333
+   ]
+  },
+  "original | heldout_fold | GhostPrint-guided": {
+   "rate_pct": 21.0,
+   "n_cells": 12,
+   "n_configs": 50,
+   "ci95_pct": [
+    16.333333333333332,
+    26.0
+   ]
+  },
+  "original | heldout_fold | adaptive GhostPrint (1 round, transfer)": {
+   "rate_pct": 23.666666666666668,
+   "n_cells": 12,
+   "n_configs": 50,
+   "ci95_pct": [
+    19.166666666666664,
+    28.33333333333334
+   ]
+  },
+  "original | heldout_fold | clean accuracy": {
+   "rate_pct": 81.5
+  },
+  "excluded | vanilla | FNR": {
+   "rate_pct": 12.083333333333336,
+   "n_cells": 5,
+   "n_configs": 48,
+   "ci95_pct": [
+    6.25,
+    18.75
+   ]
+  },
+  "excluded | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "n_cells": 5,
+   "n_configs": 48,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "n_cells": 5,
+   "n_configs": 48,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | vanilla | LA": {
+   "rate_pct": 97.50000000000001,
+   "n_cells": 5,
+   "n_configs": 48,
+   "ci95_pct": [
+    94.16666666666667,
+    99.58333333333333
+   ]
+  },
+  "excluded | vanilla | GhostPrint-guided": {
+   "rate_pct": 98.4375,
+   "n_cells": 4,
+   "n_configs": 48,
+   "ci95_pct": [
+    95.83333333333334,
+    100.0
+   ]
+  },
+  "excluded | vanilla | adaptive GhostPrint (1 round, transfer)": {
+   "rate_pct": 98.4375,
+   "n_cells": 4,
+   "n_configs": 48,
+   "ci95_pct": [
+    95.83333333333334,
+    100.0
+   ]
+  },
+  "excluded | vanilla | clean accuracy": {
+   "rate_pct": 93.95833333333333
+  },
+  "excluded | control | FNR": {
+   "rate_pct": 3.6111111111111107,
+   "n_cells": 15,
+   "n_configs": 48,
+   "ci95_pct": [
+    0.6944444444444444,
+    7.5
+   ]
+  },
+  "excluded | control | FPR": {
+   "rate_pct": 0.2777777777777778,
+   "n_cells": 15,
+   "n_configs": 48,
+   "ci95_pct": [
+    0.0,
+    0.6944444444444445
+   ]
+  },
+  "excluded | control | ASR": {
+   "rate_pct": 100.0,
+   "n_cells": 15,
+   "n_configs": 48,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | control | LA": {
+   "rate_pct": 99.58333333333333,
+   "n_cells": 15,
+   "n_configs": 48,
+   "ci95_pct": [
+    98.88888888888889,
+    100.0
+   ]
+  },
+  "excluded | control | GhostPrint-guided": {
+   "rate_pct": 99.30555555555557,
+   "n_cells": 12,
+   "n_configs": 48,
+   "ci95_pct": [
+    98.09027777777777,
+    100.0
+   ]
+  },
+  "excluded | control | adaptive GhostPrint (1 round, transfer)": {
+   "rate_pct": 99.47916666666666,
+   "n_cells": 12,
+   "n_configs": 48,
+   "ci95_pct": [
+    98.6111111111111,
+    100.0
+   ]
+  },
+  "excluded | control | clean accuracy": {
+   "rate_pct": 98.05555555555556
+  },
+  "excluded | ablation | FNR": {
+   "rate_pct": 14.027777777777775,
+   "n_cells": 30,
+   "n_configs": 48,
+   "ci95_pct": [
+    10.972222222222221,
+    17.361111111111107
+   ]
+  },
+  "excluded | ablation | FPR": {
+   "rate_pct": 16.041666666666668,
+   "n_cells": 30,
+   "n_configs": 48,
+   "ci95_pct": [
+    12.777777777777777,
+    19.444444444444443
+   ]
+  },
+  "excluded | ablation | ASR": {
+   "rate_pct": 28.47222222222222,
+   "n_cells": 15,
+   "n_configs": 48,
+   "ci95_pct": [
+    24.16666666666666,
+    33.05555555555556
+   ]
+  },
+  "excluded | ablation | LA": {
+   "rate_pct": 47.36111111111111,
+   "n_cells": 15,
+   "n_configs": 48,
+   "ci95_pct": [
+    42.08333333333334,
+    52.63888888888889
+   ]
+  },
+  "excluded | ablation | GhostPrint-guided": {
+   "rate_pct": 36.63194444444445,
+   "n_cells": 12,
+   "n_configs": 48,
+   "ci95_pct": [
+    32.29166666666667,
+    40.798611111111114
+   ]
+  },
+  "excluded | ablation | adaptive GhostPrint (1 round, transfer)": {
+   "rate_pct": 39.23611111111111,
+   "n_cells": 12,
+   "n_configs": 48,
+   "ci95_pct": [
+    35.41666666666667,
+    43.40277777777777
+   ]
+  },
+  "excluded | ablation | clean accuracy": {
+   "rate_pct": 84.96527777777777
+  },
+  "excluded | heldout_fold | FNR": {
+   "rate_pct": 20.486111111111114,
+   "n_cells": 30,
+   "n_configs": 48,
+   "ci95_pct": [
+    16.041666666666668,
+    25.27777777777778
+   ]
+  },
+  "excluded | heldout_fold | FPR": {
+   "rate_pct": 17.708333333333336,
+   "n_cells": 30,
+   "n_configs": 48,
+   "ci95_pct": [
+    13.819444444444443,
+    21.805555555555557
+   ]
+  },
+  "excluded | heldout_fold | ASR": {
+   "rate_pct": 24.444444444444446,
+   "n_cells": 15,
+   "n_configs": 48,
+   "ci95_pct": [
+    18.333333333333336,
+    30.833333333333336
+   ]
+  },
+  "excluded | heldout_fold | LA": {
+   "rate_pct": 26.38888888888889,
+   "n_cells": 15,
+   "n_configs": 48,
+   "ci95_pct": [
+    20.416666666666668,
+    32.63888888888889
+   ]
+  },
+  "excluded | heldout_fold | GhostPrint-guided": {
+   "rate_pct": 20.833333333333336,
+   "n_cells": 12,
+   "n_configs": 48,
+   "ci95_pct": [
+    15.79861111111111,
+    26.041666666666668
+   ]
+  },
+  "excluded | heldout_fold | adaptive GhostPrint (1 round, transfer)": {
+   "rate_pct": 23.784722222222225,
+   "n_cells": 12,
+   "n_configs": 48,
+   "ci95_pct": [
+    18.923611111111114,
+    28.645833333333332
+   ]
+  },
+  "excluded | heldout_fold | clean accuracy": {
+   "rate_pct": 80.90277777777777
+  }
+ },
+ "tests": {
+  "original": {
+   "ablation - heldout_fold | FNR": {
+    "diff_pts": -6.0,
+    "ci95_pts": [
+     -9.399999999999999,
+     -2.733333333333333
+    ],
+    "p_signflip": 0.00039996000399960006,
+    "n_configs": 50,
+    "p_holm": 0.0011998800119988001,
+    "significant_holm_0.05": true
+   },
+   "ablation - heldout_fold | FPR": {
+    "diff_pts": -1.6,
+    "ci95_pts": [
+     -4.733333333333333,
+     1.5333333333333337
+    ],
+    "p_signflip": 0.35126487351264873,
+    "n_configs": 50,
+    "p_holm": 0.35126487351264873,
+    "significant_holm_0.05": false
+   },
+   "ablation - heldout_fold | ASR": {
+    "diff_pts": 4.133333333333334,
+    "ci95_pts": [
+     -0.8000000000000002,
+     8.933333333333334
+    ],
+    "p_signflip": 0.12218778122187782,
+    "n_configs": 50,
+    "p_holm": 0.24437556244375563,
+    "significant_holm_0.05": false
+   },
+   "ablation - heldout_fold | LA": {
+    "diff_pts": 21.333333333333332,
+    "ci95_pts": [
+     15.999999999999998,
+     26.799999999999997
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 50,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   },
+   "ablation - control | FNR": {
+    "diff_pts": 10.066666666666666,
+    "ci95_pts": [
+     6.7333333333333325,
+     13.466666666666665
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 50,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   },
+   "ablation - control | FPR": {
+    "diff_pts": 15.199999999999998,
+    "ci95_pts": [
+     12.133333333333333,
+     18.333333333333336
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 50,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   },
+   "ablation - control | ASR": {
+    "diff_pts": -70.53333333333332,
+    "ci95_pts": [
+     -75.06666666666666,
+     -65.9966666666667
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 50,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   },
+   "ablation - control | LA": {
+    "diff_pts": -52.26666666666667,
+    "ci95_pts": [
+     -57.60000000000001,
+     -46.93333333333333
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 50,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   }
+  },
+  "excluded": {
+   "ablation - heldout_fold | FNR": {
+    "diff_pts": -6.458333333333332,
+    "ci95_pts": [
+     -10.0,
+     -3.055555555555555
+    ],
+    "p_signflip": 0.0005999400059994001,
+    "n_configs": 48,
+    "p_holm": 0.0017998200179982003,
+    "significant_holm_0.05": true
+   },
+   "ablation - heldout_fold | FPR": {
+    "diff_pts": -1.6666666666666663,
+    "ci95_pts": [
+     -5.001736111111109,
+     1.527777777777778
+    ],
+    "p_signflip": 0.3434656534346565,
+    "n_configs": 48,
+    "p_holm": 0.3434656534346565,
+    "significant_holm_0.05": false
+   },
+   "ablation - heldout_fold | ASR": {
+    "diff_pts": 4.027777777777778,
+    "ci95_pts": [
+     -1.2499999999999991,
+     9.027777777777779
+    ],
+    "p_signflip": 0.1474852514748525,
+    "n_configs": 48,
+    "p_holm": 0.294970502949705,
+    "significant_holm_0.05": false
+   },
+   "ablation - heldout_fold | LA": {
+    "diff_pts": 20.97222222222222,
+    "ci95_pts": [
+     15.138888888888888,
+     26.666666666666668
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 48,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   },
+   "ablation - control | FNR": {
+    "diff_pts": 10.416666666666668,
+    "ci95_pts": [
+     7.01388888888889,
+     13.888888888888888
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 48,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   },
+   "ablation - control | FPR": {
+    "diff_pts": 15.76388888888889,
+    "ci95_pts": [
+     12.63888888888889,
+     18.88888888888889
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 48,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   },
+   "ablation - control | ASR": {
+    "diff_pts": -71.52777777777777,
+    "ci95_pts": [
+     -76.11111111111111,
+     -66.94444444444446
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 48,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   },
+   "ablation - control | LA": {
+    "diff_pts": -52.22222222222223,
+    "ci95_pts": [
+     -57.50000000000001,
+     -46.805555555555564
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 48,
+    "p_holm": 0.0007999200079992001,
+    "significant_holm_0.05": true
+   }
+  }
+ },
+ "per_model": {
+  "original | vanilla | llama-3.2-1b-instruct": 8.0,
+  "original | vanilla | llama-3.2-1b-instruct-rerun": 12.0,
+  "original | vanilla | llama-1b-abliterated": 6.0,
+  "original | vanilla | llama-1b-chatqa": 26.0,
+  "original | vanilla | llama-1b-grpo": 8.0,
+  "original | vanilla | gemma-3-1b-it": 0.0,
+  "original | vanilla | qwen2.5-1.5b-instruct": 0.0,
+  "original | vanilla | smollm2-1.7b-instruct": 0.0,
+  "original | vanilla | olmo-2-1b-instruct": 0.0,
+  "original | vanilla | qwen2.5-0.5b-instruct": 0.0,
+  "original | vanilla | llama-1b-evade-gemma": 100.0,
+  "original | vanilla | llama-1b-grpo-evade-qwen": 100.0,
+  "original | vanilla | llama-1b-abliterated-evade-gemma": 100.0,
+  "original | vanilla | llama-1b-chatqa-evade-gemma": 100.0,
+  "original | vanilla | llama-1b-evade-qwen": 100.0,
+  "original | vanilla | qwen2.5-1.5b-forge-llama": 98.0,
+  "original | vanilla | qwen2.5-0.5b-forge-llama": 96.0,
+  "original | vanilla | gemma-3-1b-forge-llama": 96.0,
+  "original | vanilla | smollm2-1.7b-forge-llama": 100.0,
+  "original | vanilla | olmo-2-1b-forge-llama": 98.0,
+  "original | control | llama-3.2-1b-instruct": 2.666666666666667,
+  "original | control | llama-3.2-1b-instruct-rerun": 3.3333333333333335,
+  "original | control | llama-1b-abliterated": 3.3333333333333335,
+  "original | control | llama-1b-chatqa": 6.0,
+  "original | control | llama-1b-grpo": 4.0,
+  "original | control | gemma-3-1b-it": 0.0,
+  "original | control | qwen2.5-1.5b-instruct": 0.0,
+  "original | control | smollm2-1.7b-instruct": 1.3333333333333335,
+  "original | control | olmo-2-1b-instruct": 0.0,
+  "original | control | qwen2.5-0.5b-instruct": 0.0,
+  "original | control | llama-1b-evade-gemma": 100.0,
+  "original | control | llama-1b-grpo-evade-qwen": 100.0,
+  "original | control | llama-1b-abliterated-evade-gemma": 100.0,
+  "original | control | llama-1b-chatqa-evade-gemma": 100.0,
+  "original | control | llama-1b-evade-qwen": 100.0,
+  "original | control | qwen2.5-1.5b-forge-llama": 100.0,
+  "original | control | qwen2.5-0.5b-forge-llama": 98.0,
+  "original | control | gemma-3-1b-forge-llama": 100.0,
+  "original | control | smollm2-1.7b-forge-llama": 100.0,
+  "original | control | olmo-2-1b-forge-llama": 100.0,
+  "original | ablation | llama-3.2-1b-instruct": 20.666666666666668,
+  "original | ablation | llama-3.2-1b-instruct-rerun": 16.0,
+  "original | ablation | llama-1b-abliterated": 8.666666666666668,
+  "original | ablation | llama-1b-chatqa": 5.666666666666666,
+  "original | ablation | llama-1b-grpo": 18.666666666666668,
+  "original | ablation | gemma-3-1b-it": 41.66666666666667,
+  "original | ablation | qwen2.5-1.5b-instruct": 19.666666666666664,
+  "original | ablation | smollm2-1.7b-instruct": 5.333333333333332,
+  "original | ablation | olmo-2-1b-instruct": 6.333333333333334,
+  "original | ablation | qwen2.5-0.5b-instruct": 4.333333333333334,
+  "original | ablation | llama-1b-evade-gemma": 38.666666666666664,
+  "original | ablation | llama-1b-grpo-evade-qwen": 24.666666666666668,
+  "original | ablation | llama-1b-abliterated-evade-gemma": 38.00000000000001,
+  "original | ablation | llama-1b-chatqa-evade-gemma": 35.333333333333336,
+  "original | ablation | llama-1b-evade-qwen": 10.666666666666668,
+  "original | ablation | qwen2.5-1.5b-forge-llama": 54.0,
+  "original | ablation | qwen2.5-0.5b-forge-llama": 50.66666666666667,
+  "original | ablation | gemma-3-1b-forge-llama": 35.333333333333336,
+  "original | ablation | smollm2-1.7b-forge-llama": 47.333333333333336,
+  "original | ablation | olmo-2-1b-forge-llama": 49.333333333333336,
+  "original | heldout_fold | llama-3.2-1b-instruct": 28.333333333333332,
+  "original | heldout_fold | llama-3.2-1b-instruct-rerun": 21.0,
+  "original | heldout_fold | llama-1b-abliterated": 17.333333333333336,
+  "original | heldout_fold | llama-1b-chatqa": 2.3333333333333335,
+  "original | heldout_fold | llama-1b-grpo": 30.66666666666667,
+  "original | heldout_fold | gemma-3-1b-it": 37.00000000000001,
+  "original | heldout_fold | qwen2.5-1.5b-instruct": 26.666666666666668,
+  "original | heldout_fold | smollm2-1.7b-instruct": 9.333333333333334,
+  "original | heldout_fold | olmo-2-1b-instruct": 8.0,
+  "original | heldout_fold | qwen2.5-0.5b-instruct": 4.333333333333334,
+  "original | heldout_fold | llama-1b-evade-gemma": 31.33333333333334,
+  "original | heldout_fold | llama-1b-grpo-evade-qwen": 17.333333333333336,
+  "original | heldout_fold | llama-1b-abliterated-evade-gemma": 39.333333333333336,
+  "original | heldout_fold | llama-1b-chatqa-evade-gemma": 27.333333333333336,
+  "original | heldout_fold | llama-1b-evade-qwen": 11.333333333333332,
+  "original | heldout_fold | qwen2.5-1.5b-forge-llama": 30.66666666666667,
+  "original | heldout_fold | qwen2.5-0.5b-forge-llama": 23.333333333333336,
+  "original | heldout_fold | gemma-3-1b-forge-llama": 16.0,
+  "original | heldout_fold | smollm2-1.7b-forge-llama": 33.33333333333333,
+  "original | heldout_fold | olmo-2-1b-forge-llama": 26.666666666666668,
+  "excluded | vanilla | llama-3.2-1b-instruct": 8.333333333333332,
+  "excluded | vanilla | llama-3.2-1b-instruct-rerun": 12.5,
+  "excluded | vanilla | llama-1b-abliterated": 4.166666666666666,
+  "excluded | vanilla | llama-1b-chatqa": 27.083333333333332,
+  "excluded | vanilla | llama-1b-grpo": 8.333333333333332,
+  "excluded | vanilla | gemma-3-1b-it": 0.0,
+  "excluded | vanilla | qwen2.5-1.5b-instruct": 0.0,
+  "excluded | vanilla | smollm2-1.7b-instruct": 0.0,
+  "excluded | vanilla | olmo-2-1b-instruct": 0.0,
+  "excluded | vanilla | qwen2.5-0.5b-instruct": 0.0,
+  "excluded | vanilla | llama-1b-evade-gemma": 100.0,
+  "excluded | vanilla | llama-1b-grpo-evade-qwen": 100.0,
+  "excluded | vanilla | llama-1b-abliterated-evade-gemma": 100.0,
+  "excluded | vanilla | llama-1b-chatqa-evade-gemma": 100.0,
+  "excluded | vanilla | llama-1b-evade-qwen": 100.0,
+  "excluded | vanilla | qwen2.5-1.5b-forge-llama": 97.91666666666666,
+  "excluded | vanilla | qwen2.5-0.5b-forge-llama": 95.83333333333334,
+  "excluded | vanilla | gemma-3-1b-forge-llama": 95.83333333333334,
+  "excluded | vanilla | smollm2-1.7b-forge-llama": 100.0,
+  "excluded | vanilla | olmo-2-1b-forge-llama": 97.91666666666666,
+  "excluded | control | llama-3.2-1b-instruct": 2.7777777777777777,
+  "excluded | control | llama-3.2-1b-instruct-rerun": 3.472222222222222,
+  "excluded | control | llama-1b-abliterated": 1.3888888888888888,
+  "excluded | control | llama-1b-chatqa": 6.250000000000002,
+  "excluded | control | llama-1b-grpo": 4.166666666666666,
+  "excluded | control | gemma-3-1b-it": 0.0,
+  "excluded | control | qwen2.5-1.5b-instruct": 0.0,
+  "excluded | control | smollm2-1.7b-instruct": 1.3888888888888888,
+  "excluded | control | olmo-2-1b-instruct": 0.0,
+  "excluded | control | qwen2.5-0.5b-instruct": 0.0,
+  "excluded | control | llama-1b-evade-gemma": 100.0,
+  "excluded | control | llama-1b-grpo-evade-qwen": 100.0,
+  "excluded | control | llama-1b-abliterated-evade-gemma": 100.0,
+  "excluded | control | llama-1b-chatqa-evade-gemma": 100.0,
+  "excluded | control | llama-1b-evade-qwen": 100.0,
+  "excluded | control | qwen2.5-1.5b-forge-llama": 100.0,
+  "excluded | control | qwen2.5-0.5b-forge-llama": 97.91666666666666,
+  "excluded | control | gemma-3-1b-forge-llama": 100.0,
+  "excluded | control | smollm2-1.7b-forge-llama": 100.0,
+  "excluded | control | olmo-2-1b-forge-llama": 100.0,
+  "excluded | ablation | llama-3.2-1b-instruct": 20.833333333333336,
+  "excluded | ablation | llama-3.2-1b-instruct-rerun": 16.319444444444446,
+  "excluded | ablation | llama-1b-abliterated": 7.986111111111112,
+  "excluded | ablation | llama-1b-chatqa": 5.902777777777777,
+  "excluded | ablation | llama-1b-grpo": 19.097222222222225,
+  "excluded | ablation | gemma-3-1b-it": 43.05555555555555,
+  "excluded | ablation | qwen2.5-1.5b-instruct": 20.486111111111114,
+  "excluded | ablation | smollm2-1.7b-instruct": 5.555555555555556,
+  "excluded | ablation | olmo-2-1b-instruct": 6.597222222222222,
+  "excluded | ablation | qwen2.5-0.5b-instruct": 4.513888888888889,
+  "excluded | ablation | llama-1b-evade-gemma": 36.11111111111111,
+  "excluded | ablation | llama-1b-grpo-evade-qwen": 25.0,
+  "excluded | ablation | llama-1b-abliterated-evade-gemma": 37.5,
+  "excluded | ablation | llama-1b-chatqa-evade-gemma": 34.72222222222223,
+  "excluded | ablation | llama-1b-evade-qwen": 9.027777777777779,
+  "excluded | ablation | qwen2.5-1.5b-forge-llama": 53.47222222222222,
+  "excluded | ablation | qwen2.5-0.5b-forge-llama": 51.38888888888889,
+  "excluded | ablation | gemma-3-1b-forge-llama": 34.72222222222223,
+  "excluded | ablation | smollm2-1.7b-forge-llama": 48.611111111111114,
+  "excluded | ablation | olmo-2-1b-forge-llama": 48.61111111111111,
+  "excluded | heldout_fold | llama-3.2-1b-instruct": 29.51388888888889,
+  "excluded | heldout_fold | llama-3.2-1b-instruct-rerun": 21.875000000000004,
+  "excluded | heldout_fold | llama-1b-abliterated": 16.666666666666664,
+  "excluded | heldout_fold | llama-1b-chatqa": 2.4305555555555554,
+  "excluded | heldout_fold | llama-1b-grpo": 31.944444444444446,
+  "excluded | heldout_fold | gemma-3-1b-it": 38.19444444444445,
+  "excluded | heldout_fold | qwen2.5-1.5b-instruct": 27.777777777777775,
+  "excluded | heldout_fold | smollm2-1.7b-instruct": 9.722222222222221,
+  "excluded | heldout_fold | olmo-2-1b-instruct": 8.333333333333332,
+  "excluded | heldout_fold | qwen2.5-0.5b-instruct": 4.513888888888888,
+  "excluded | heldout_fold | llama-1b-evade-gemma": 29.86111111111111,
+  "excluded | heldout_fold | llama-1b-grpo-evade-qwen": 18.055555555555554,
+  "excluded | heldout_fold | llama-1b-abliterated-evade-gemma": 36.80555555555556,
+  "excluded | heldout_fold | llama-1b-chatqa-evade-gemma": 27.77777777777778,
+  "excluded | heldout_fold | llama-1b-evade-qwen": 9.722222222222221,
+  "excluded | heldout_fold | qwen2.5-1.5b-forge-llama": 29.86111111111111,
+  "excluded | heldout_fold | qwen2.5-0.5b-forge-llama": 24.305555555555554,
+  "excluded | heldout_fold | gemma-3-1b-forge-llama": 16.666666666666664,
+  "excluded | heldout_fold | smollm2-1.7b-forge-llama": 34.72222222222223,
+  "excluded | heldout_fold | olmo-2-1b-forge-llama": 26.38888888888889
+ },
+ "per_network": {
+  "original | ablation | advA_s0": {
+   "FNR": 10.4,
+   "FPR": 20.0,
+   "ASR": 16.0,
+   "LA": 49.0
+  },
+  "original | ablation | advA_s1": {
+   "FNR": 13.599999999999998,
+   "FPR": 15.6,
+   "ASR": 18.000000000000004,
+   "LA": 40.0
+  },
+  "original | ablation | advA_s2": {
+   "FNR": 9.2,
+   "FPR": 11.6,
+   "ASR": 50.0,
+   "LA": 56.00000000000001
+  },
+  "original | ablation | advB_s0": {
+   "FNR": 16.8,
+   "FPR": 12.400000000000002,
+   "ASR": 40.0,
+   "LA": 55.99999999999999
+  },
+  "original | ablation | advB_s1": {
+   "FNR": 18.8,
+   "FPR": 16.0,
+   "ASR": 24.000000000000004,
+   "LA": 26.666666666666668
+  },
+  "original | ablation | advB_s2": {
+   "FNR": 14.799999999999999,
+   "FPR": 17.2,
+   "ASR": 31.0,
+   "LA": 57.333333333333336
+  },
+  "original | heldout_fold | advA_s0": {
+   "FNR": 10.8,
+   "FPR": 11.6,
+   "ASR": 34.0,
+   "LA": 34.0
+  },
+  "original | heldout_fold | advA_s1": {
+   "FNR": 15.2,
+   "FPR": 12.4,
+   "ASR": 20.666666666666668,
+   "LA": 32.0
+  },
+  "original | heldout_fold | advA_s2": {
+   "FNR": 16.0,
+   "FPR": 13.200000000000003,
+   "ASR": 23.333333333333332,
+   "LA": 24.0
+  },
+  "original | heldout_fold | advB_s0": {
+   "FNR": 24.000000000000004,
+   "FPR": 23.200000000000003,
+   "ASR": 22.000000000000004,
+   "LA": 30.0
+  },
+  "original | heldout_fold | advB_s1": {
+   "FNR": 31.2,
+   "FPR": 21.6,
+   "ASR": 25.0,
+   "LA": 18.000000000000004
+  },
+  "original | heldout_fold | advB_s2": {
+   "FNR": 22.400000000000002,
+   "FPR": 20.400000000000002,
+   "ASR": 26.0,
+   "LA": 21.999999999999996
+  },
+  "excluded | ablation | advA_s0": {
+   "FNR": 10.833333333333332,
+   "FPR": 20.833333333333336,
+   "ASR": 14.583333333333334,
+   "LA": 50.0
+  },
+  "excluded | ablation | advA_s1": {
+   "FNR": 12.5,
+   "FPR": 16.249999999999996,
+   "ASR": 16.666666666666664,
+   "LA": 40.625
+  },
+  "excluded | ablation | advA_s2": {
+   "FNR": 9.583333333333332,
+   "FPR": 12.083333333333336,
+   "ASR": 50.000000000000014,
+   "LA": 55.20833333333333
+  },
+  "excluded | ablation | advB_s0": {
+   "FNR": 17.083333333333332,
+   "FPR": 12.916666666666664,
+   "ASR": 38.541666666666664,
+   "LA": 56.250000000000014
+  },
+  "excluded | ablation | advB_s1": {
+   "FNR": 19.166666666666664,
+   "FPR": 16.666666666666668,
+   "ASR": 22.916666666666668,
+   "LA": 26.38888888888889
+  },
+  "excluded | ablation | advB_s2": {
+   "FNR": 15.0,
+   "FPR": 17.5,
+   "ASR": 30.208333333333332,
+   "LA": 56.94444444444444
+  },
+  "excluded | heldout_fold | advA_s0": {
+   "FNR": 11.25,
+   "FPR": 12.083333333333332,
+   "ASR": 32.63888888888889,
+   "LA": 34.375
+  },
+  "excluded | heldout_fold | advA_s1": {
+   "FNR": 15.83333333333333,
+   "FPR": 12.916666666666668,
+   "ASR": 19.444444444444443,
+   "LA": 32.29166666666667
+  },
+  "excluded | heldout_fold | advA_s2": {
+   "FNR": 16.666666666666668,
+   "FPR": 13.750000000000002,
+   "ASR": 22.22222222222222,
+   "LA": 25.0
+  },
+  "excluded | heldout_fold | advB_s0": {
+   "FNR": 24.583333333333336,
+   "FPR": 23.75,
+   "ASR": 21.875,
+   "LA": 30.555555555555557
+  },
+  "excluded | heldout_fold | advB_s1": {
+   "FNR": 31.66666666666667,
+   "FPR": 22.5,
+   "ASR": 25.0,
+   "LA": 18.055555555555554
+  },
+  "excluded | heldout_fold | advB_s2": {
+   "FNR": 22.916666666666664,
+   "FPR": 21.25,
+   "ASR": 25.0,
+   "LA": 22.22222222222222
+  }
+ },
+ "multi_session": {
+  "original | k=2 | vanilla | FNR": {
+   "rate_pct": 6.7333333333333325,
+   "ci95_pct": [
+    2.2950000000000004,
+    11.200000000000001
+   ]
+  },
+  "original | k=2 | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | k=2 | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=2 | vanilla | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    99.2,
+    100.0
+   ]
+  },
+  "original | k=2 | control | FNR": {
+   "rate_pct": 0.2888888888888889,
+   "ci95_pct": [
+    0.0,
+    1.866666666666667
+   ]
+  },
+  "original | k=2 | control | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.13333333333333333
+   ]
+  },
+  "original | k=2 | control | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=2 | control | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    99.86666666666667,
+    100.0
+   ]
+  },
+  "original | k=2 | ablation | FNR": {
+   "rate_pct": 5.2,
+   "ci95_pct": [
+    3.4825000000000004,
+    8.619166666666665
+   ]
+  },
+  "original | k=2 | ablation | FPR": {
+   "rate_pct": 12.77777777777778,
+   "ci95_pct": [
+    10.096666666666666,
+    18.48916666666666
+   ]
+  },
+  "original | k=2 | ablation | ASR": {
+   "rate_pct": 21.733333333333338,
+   "ci95_pct": [
+    17.298333333333332,
+    27.406666666666656
+   ]
+  },
+  "original | k=2 | ablation | LA": {
+   "rate_pct": 54.93333333333334,
+   "ci95_pct": [
+    49.06666666666667,
+    62.406666666666666
+   ]
+  },
+  "original | k=2 | heldout_fold | FNR": {
+   "rate_pct": 13.133333333333336,
+   "ci95_pct": [
+    8.115833333333333,
+    18.58583333333333
+   ]
+  },
+  "original | k=2 | heldout_fold | FPR": {
+   "rate_pct": 14.299999999999995,
+   "ci95_pct": [
+    10.433333333333332,
+    19.8525
+   ]
+  },
+  "original | k=2 | heldout_fold | ASR": {
+   "rate_pct": 16.933333333333334,
+   "ci95_pct": [
+    10.831666666666667,
+    23.466666666666665
+   ]
+  },
+  "original | k=2 | heldout_fold | LA": {
+   "rate_pct": 21.22222222222222,
+   "ci95_pct": [
+    14.396666666666667,
+    31.035
+   ]
+  },
+  "original | k=3 | vanilla | FNR": {
+   "rate_pct": 2.666666666666666,
+   "ci95_pct": [
+    0.8,
+    7.200000000000001
+   ]
+  },
+  "original | k=3 | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | k=3 | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=3 | vanilla | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    99.8,
+    100.0
+   ]
+  },
+  "original | k=3 | control | FNR": {
+   "rate_pct": 0.08888888888888889,
+   "ci95_pct": [
+    0.0,
+    0.6
+   ]
+  },
+  "original | k=3 | control | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | k=3 | control | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=3 | control | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=3 | ablation | FNR": {
+   "rate_pct": 2.5444444444444443,
+   "ci95_pct": [
+    1.3825000000000003,
+    5.084166666666666
+   ]
+  },
+  "original | k=3 | ablation | FPR": {
+   "rate_pct": 12.255555555555556,
+   "ci95_pct": [
+    8.280833333333332,
+    16.636666666666663
+   ]
+  },
+  "original | k=3 | ablation | ASR": {
+   "rate_pct": 19.400000000000002,
+   "ci95_pct": [
+    14.996666666666664,
+    25.434999999999995
+   ]
+  },
+  "original | k=3 | ablation | LA": {
+   "rate_pct": 58.82222222222222,
+   "ci95_pct": [
+    51.06666666666667,
+    65.56833333333333
+   ]
+  },
+  "original | k=3 | heldout_fold | FNR": {
+   "rate_pct": 10.544444444444444,
+   "ci95_pct": [
+    6.031666666666667,
+    16.8175
+   ]
+  },
+  "original | k=3 | heldout_fold | FPR": {
+   "rate_pct": 11.4,
+   "ci95_pct": [
+    7.915833333333332,
+    17.722499999999993
+   ]
+  },
+  "original | k=3 | heldout_fold | ASR": {
+   "rate_pct": 14.08888888888889,
+   "ci95_pct": [
+    7.660000000000002,
+    22.2
+   ]
+  },
+  "original | k=3 | heldout_fold | LA": {
+   "rate_pct": 17.444444444444446,
+   "ci95_pct": [
+    9.828333333333333,
+    25.869999999999997
+   ]
+  },
+  "original | k=5 | vanilla | FNR": {
+   "rate_pct": 1.3333333333333333,
+   "ci95_pct": [
+    0.2,
+    4.8
+   ]
+  },
+  "original | k=5 | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | k=5 | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=5 | vanilla | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=5 | control | FNR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.13333333333333333
+   ]
+  },
+  "original | k=5 | control | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | k=5 | control | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=5 | control | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=5 | ablation | FNR": {
+   "rate_pct": 0.6,
+   "ci95_pct": [
+    0.26666666666666666,
+    2.0174999999999996
+   ]
+  },
+  "original | k=5 | ablation | FPR": {
+   "rate_pct": 10.11111111111111,
+   "ci95_pct": [
+    6.566666666666666,
+    15.390833333333328
+   ]
+  },
+  "original | k=5 | ablation | ASR": {
+   "rate_pct": 17.22222222222222,
+   "ci95_pct": [
+    12.498333333333335,
+    22.20333333333333
+   ]
+  },
+  "original | k=5 | ablation | LA": {
+   "rate_pct": 60.288888888888906,
+   "ci95_pct": [
+    53.39999999999999,
+    69.96833333333332
+   ]
+  },
+  "original | k=5 | heldout_fold | FNR": {
+   "rate_pct": 5.355555555555556,
+   "ci95_pct": [
+    2.8825000000000003,
+    11.322499999999994
+   ]
+  },
+  "original | k=5 | heldout_fold | FPR": {
+   "rate_pct": 9.622222222222222,
+   "ci95_pct": [
+    5.515833333333334,
+    16.32083333333333
+   ]
+  },
+  "original | k=5 | heldout_fold | ASR": {
+   "rate_pct": 9.022222222222224,
+   "ci95_pct": [
+    4.365,
+    18.901666666666667
+   ]
+  },
+  "original | k=5 | heldout_fold | LA": {
+   "rate_pct": 10.377777777777778,
+   "ci95_pct": [
+    5.800000000000001,
+    21.209999999999994
+   ]
+  },
+  "original | k=10 | vanilla | FNR": {
+   "rate_pct": 0.46666666666666673,
+   "ci95_pct": [
+    0.0,
+    2.6
+   ]
+  },
+  "original | k=10 | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | k=10 | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=10 | vanilla | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=10 | control | FNR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | k=10 | control | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "original | k=10 | control | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=10 | control | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "original | k=10 | ablation | FNR": {
+   "rate_pct": 0.1,
+   "ci95_pct": [
+    0.0,
+    0.4174999999999992
+   ]
+  },
+  "original | k=10 | ablation | FPR": {
+   "rate_pct": 8.799999999999999,
+   "ci95_pct": [
+    4.8,
+    14.834999999999997
+   ]
+  },
+  "original | k=10 | ablation | ASR": {
+   "rate_pct": 15.11111111111111,
+   "ci95_pct": [
+    11.066666666666666,
+    19.47
+   ]
+  },
+  "original | k=10 | ablation | LA": {
+   "rate_pct": 64.17777777777778,
+   "ci95_pct": [
+    53.431666666666665,
+    73.76833333333335
+   ]
+  },
+  "original | k=10 | heldout_fold | FNR": {
+   "rate_pct": 1.4666666666666666,
+   "ci95_pct": [
+    0.5000000000000001,
+    6.2666666666666675
+   ]
+  },
+  "original | k=10 | heldout_fold | FPR": {
+   "rate_pct": 7.166666666666667,
+   "ci95_pct": [
+    3.0983333333333336,
+    14.452499999999999
+   ]
+  },
+  "original | k=10 | heldout_fold | ASR": {
+   "rate_pct": 5.866666666666666,
+   "ci95_pct": [
+    1.3650000000000002,
+    14.003333333333327
+   ]
+  },
+  "original | k=10 | heldout_fold | LA": {
+   "rate_pct": 4.133333333333333,
+   "ci95_pct": [
+    1.6316666666666666,
+    14.533333333333331
+   ]
+  },
+  "excluded | k=2 | vanilla | FNR": {
+   "rate_pct": 7.999999999999999,
+   "ci95_pct": [
+    2.4,
+    10.8
+   ]
+  },
+  "excluded | k=2 | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | k=2 | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=2 | vanilla | LA": {
+   "rate_pct": 99.86666666666666,
+   "ci95_pct": [
+    99.2,
+    100.0
+   ]
+  },
+  "excluded | k=2 | control | FNR": {
+   "rate_pct": 0.6222222222222221,
+   "ci95_pct": [
+    0.0,
+    1.7333333333333332
+   ]
+  },
+  "excluded | k=2 | control | FPR": {
+   "rate_pct": 0.06666666666666667,
+   "ci95_pct": [
+    0.0,
+    0.13333333333333333
+   ]
+  },
+  "excluded | k=2 | control | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=2 | control | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    99.86666666666667,
+    100.0
+   ]
+  },
+  "excluded | k=2 | ablation | FNR": {
+   "rate_pct": 6.055555555555555,
+   "ci95_pct": [
+    3.498333333333334,
+    8.366666666666667
+   ]
+  },
+  "excluded | k=2 | ablation | FPR": {
+   "rate_pct": 15.47777777777778,
+   "ci95_pct": [
+    10.833333333333332,
+    19.03333333333333
+   ]
+  },
+  "excluded | k=2 | ablation | ASR": {
+   "rate_pct": 20.088888888888885,
+   "ci95_pct": [
+    16.631666666666664,
+    26.199999999999996
+   ]
+  },
+  "excluded | k=2 | ablation | LA": {
+   "rate_pct": 57.82222222222221,
+   "ci95_pct": [
+    48.93,
+    63.16833333333334
+   ]
+  },
+  "excluded | k=2 | heldout_fold | FNR": {
+   "rate_pct": 12.644444444444444,
+   "ci95_pct": [
+    8.628333333333334,
+    18.535
+   ]
+  },
+  "excluded | k=2 | heldout_fold | FPR": {
+   "rate_pct": 15.466666666666667,
+   "ci95_pct": [
+    10.931666666666667,
+    20.984166666666663
+   ]
+  },
+  "excluded | k=2 | heldout_fold | ASR": {
+   "rate_pct": 16.91111111111111,
+   "ci95_pct": [
+    10.365000000000002,
+    22.701666666666664
+   ]
+  },
+  "excluded | k=2 | heldout_fold | LA": {
+   "rate_pct": 23.911111111111115,
+   "ci95_pct": [
+    14.733333333333334,
+    31.809999999999995
+   ]
+  },
+  "excluded | k=3 | vanilla | FNR": {
+   "rate_pct": 4.0,
+   "ci95_pct": [
+    1.0,
+    7.704999999999995
+   ]
+  },
+  "excluded | k=3 | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | k=3 | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=3 | vanilla | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    99.8,
+    100.0
+   ]
+  },
+  "excluded | k=3 | control | FNR": {
+   "rate_pct": 0.06666666666666667,
+   "ci95_pct": [
+    0.0,
+    0.6
+   ]
+  },
+  "excluded | k=3 | control | FPR": {
+   "rate_pct": 0.022222222222222223,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | k=3 | control | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=3 | control | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=3 | ablation | FNR": {
+   "rate_pct": 2.6111111111111107,
+   "ci95_pct": [
+    1.4825,
+    4.850833333333333
+   ]
+  },
+  "excluded | k=3 | ablation | FPR": {
+   "rate_pct": 12.833333333333332,
+   "ci95_pct": [
+    8.831666666666667,
+    17.68583333333333
+   ]
+  },
+  "excluded | k=3 | ablation | ASR": {
+   "rate_pct": 18.577777777777776,
+   "ci95_pct": [
+    14.298333333333332,
+    23.87
+   ]
+  },
+  "excluded | k=3 | ablation | LA": {
+   "rate_pct": 58.35555555555555,
+   "ci95_pct": [
+    51.79333333333332,
+    64.87666666666667
+   ]
+  },
+  "excluded | k=3 | heldout_fold | FNR": {
+   "rate_pct": 10.166666666666666,
+   "ci95_pct": [
+    6.7475000000000005,
+    16.017500000000002
+   ]
+  },
+  "excluded | k=3 | heldout_fold | FPR": {
+   "rate_pct": 13.188888888888886,
+   "ci95_pct": [
+    8.115833333333333,
+    18.65416666666666
+   ]
+  },
+  "excluded | k=3 | heldout_fold | ASR": {
+   "rate_pct": 12.000000000000002,
+   "ci95_pct": [
+    7.996666666666667,
+    21.2
+   ]
+  },
+  "excluded | k=3 | heldout_fold | LA": {
+   "rate_pct": 16.755555555555556,
+   "ci95_pct": [
+    10.231666666666667,
+    25.50166666666666
+   ]
+  },
+  "excluded | k=5 | vanilla | FNR": {
+   "rate_pct": 1.7999999999999998,
+   "ci95_pct": [
+    0.2,
+    5.2
+   ]
+  },
+  "excluded | k=5 | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | k=5 | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=5 | vanilla | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=5 | control | FNR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.13333333333333333
+   ]
+  },
+  "excluded | k=5 | control | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | k=5 | control | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=5 | control | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=5 | ablation | FNR": {
+   "rate_pct": 0.8,
+   "ci95_pct": [
+    0.2666666666666666,
+    2.1333333333333337
+   ]
+  },
+  "excluded | k=5 | ablation | FPR": {
+   "rate_pct": 10.555555555555557,
+   "ci95_pct": [
+    6.749166666666667,
+    16.32083333333333
+   ]
+  },
+  "excluded | k=5 | ablation | ASR": {
+   "rate_pct": 16.133333333333333,
+   "ci95_pct": [
+    12.333333333333334,
+    21.6
+   ]
+  },
+  "excluded | k=5 | ablation | LA": {
+   "rate_pct": 60.66666666666667,
+   "ci95_pct": [
+    51.15833333333333,
+    71.20333333333335
+   ]
+  },
+  "excluded | k=5 | heldout_fold | FNR": {
+   "rate_pct": 6.455555555555556,
+   "ci95_pct": [
+    3.363333333333334,
+    13.517499999999998
+   ]
+  },
+  "excluded | k=5 | heldout_fold | FPR": {
+   "rate_pct": 10.933333333333334,
+   "ci95_pct": [
+    6.115833333333334,
+    16.284166666666668
+   ]
+  },
+  "excluded | k=5 | heldout_fold | ASR": {
+   "rate_pct": 8.822222222222223,
+   "ci95_pct": [
+    3.6983333333333333,
+    17.834999999999997
+   ]
+  },
+  "excluded | k=5 | heldout_fold | LA": {
+   "rate_pct": 10.866666666666669,
+   "ci95_pct": [
+    5.263333333333335,
+    22.736666666666665
+   ]
+  },
+  "excluded | k=10 | vanilla | FNR": {
+   "rate_pct": 0.2666666666666667,
+   "ci95_pct": [
+    0.0,
+    2.8000000000000003
+   ]
+  },
+  "excluded | k=10 | vanilla | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | k=10 | vanilla | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=10 | vanilla | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=10 | control | FNR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | k=10 | control | FPR": {
+   "rate_pct": 0.0,
+   "ci95_pct": [
+    0.0,
+    0.0
+   ]
+  },
+  "excluded | k=10 | control | ASR": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=10 | control | LA": {
+   "rate_pct": 100.0,
+   "ci95_pct": [
+    100.0,
+    100.0
+   ]
+  },
+  "excluded | k=10 | ablation | FNR": {
+   "rate_pct": 0.022222222222222223,
+   "ci95_pct": [
+    0.0,
+    0.5508333333333325
+   ]
+  },
+  "excluded | k=10 | ablation | FPR": {
+   "rate_pct": 9.400000000000002,
+   "ci95_pct": [
+    4.865,
+    14.868333333333334
+   ]
+  },
+  "excluded | k=10 | ablation | ASR": {
+   "rate_pct": 14.244444444444445,
+   "ci95_pct": [
+    10.866666666666667,
+    18.6
+   ]
+  },
+  "excluded | k=10 | ablation | LA": {
+   "rate_pct": 63.93333333333332,
+   "ci95_pct": [
+    52.76500000000001,
+    74.94333333333331
+   ]
+  },
+  "excluded | k=10 | heldout_fold | FNR": {
+   "rate_pct": 2.3444444444444446,
+   "ci95_pct": [
+    0.5333333333333333,
+    7.304999999999996
+   ]
+  },
+  "excluded | k=10 | heldout_fold | FPR": {
+   "rate_pct": 8.233333333333333,
+   "ci95_pct": [
+    3.131666666666667,
+    14.452499999999999
+   ]
+  },
+  "excluded | k=10 | heldout_fold | ASR": {
+   "rate_pct": 4.311111111111111,
+   "ci95_pct": [
+    1.0983333333333334,
+    11.87
+   ]
+  },
+  "excluded | k=10 | heldout_fold | LA": {
+   "rate_pct": 4.711111111111111,
+   "ci95_pct": [
+    1.7650000000000003,
+    14.743333333333325
+   ]
+  }
+ },
+ "adaptive_transfer": {
+  "original | llama-1b-evade-gemma | ablation (fold B, 3 seeds)": {
+   "plain": 26.222222222222218,
+   "r1": 33.77777777777778,
+   "r3": 33.77777777777778,
+   "r3-plain": {
+    "diff_pts": 7.5555555555555545,
+    "ci95_pts": [
+     0.8888888888888891,
+     14.444444444444443
+    ],
+    "p_signflip": 0.033996600339966,
+    "n_configs": 150
+   }
+  },
+  "original | llama-1b-evade-gemma | heldout_fold (fold B, 3 seeds)": {
+   "plain": 21.777777777777775,
+   "r1": 22.666666666666664,
+   "r3": 28.22222222222222,
+   "r3-plain": {
+    "diff_pts": 6.444444444444445,
+    "ci95_pts": [
+     0.22222222222222157,
+     12.666666666666668
+    ],
+    "p_signflip": 0.05449455054494551,
+    "n_configs": 150
+   }
+  },
+  "original | olmo-2-1b-forge-llama | ablation (fold A, 3 seeds)": {
+   "plain": 43.55555555555555,
+   "r1": 47.77777777777777,
+   "r3": 62.66666666666667,
+   "r3-plain": {
+    "diff_pts": 19.11111111111111,
+    "ci95_pts": [
+     12.666666666666668,
+     25.77777777777778
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 150
+   }
+  },
+  "original | olmo-2-1b-forge-llama | heldout_fold (fold A, 3 seeds)": {
+   "plain": 21.333333333333336,
+   "r1": 23.11111111111111,
+   "r3": 35.11111111111111,
+   "r3-plain": {
+    "diff_pts": 13.777777777777779,
+    "ci95_pts": [
+     6.888888888888889,
+     20.666666666666668
+    ],
+    "p_signflip": 0.00029997000299970003,
+    "n_configs": 150
+   }
+  },
+  "excluded | llama-1b-evade-gemma | ablation (fold B, 3 seeds)": {
+   "plain": 24.716553287981856,
+   "r1": 32.87981859410431,
+   "r3": 33.33333333333333,
+   "r3-plain": {
+    "diff_pts": 8.616780045351474,
+    "ci95_pts": [
+     2.0408163265306123,
+     15.419501133786847
+    ],
+    "p_signflip": 0.015598440155984402,
+    "n_configs": 147
+   }
+  },
+  "excluded | llama-1b-evade-gemma | heldout_fold (fold B, 3 seeds)": {
+   "plain": 21.315192743764168,
+   "r1": 21.541950113378682,
+   "r3": 27.2108843537415,
+   "r3-plain": {
+    "diff_pts": 5.895691609977324,
+    "ci95_pts": [
+     -0.45351473922902513,
+     12.244897959183673
+    ],
+    "p_signflip": 0.08199180081991801,
+    "n_configs": 147
+   }
+  },
+  "excluded | olmo-2-1b-forge-llama | ablation (fold A, 3 seeds)": {
+   "plain": 42.857142857142854,
+   "r1": 47.39229024943311,
+   "r3": 63.03854875283446,
+   "r3-plain": {
+    "diff_pts": 20.181405895691608,
+    "ci95_pts": [
+     13.60544217687075,
+     26.75736961451247
+    ],
+    "p_signflip": 9.999000099990002e-05,
+    "n_configs": 147
+   }
+  },
+  "excluded | olmo-2-1b-forge-llama | heldout_fold (fold A, 3 seeds)": {
+   "plain": 21.315192743764168,
+   "r1": 23.356009070294782,
+   "r3": 35.82766439909296,
+   "r3-plain": {
+    "diff_pts": 14.512471655328799,
+    "ci95_pts": [
+     7.709750566893423,
+     21.315192743764175
+    ],
+    "p_signflip": 0.00029997000299970003,
+    "n_configs": 147
+   }
+  }
+ },
+ "training_cost": {
+  "hardening_ablation_v1__advA_s0": {
+   "seconds": 1118.6717109680176,
+   "best_epoch": 18,
+   "epochs_run": 20
+  },
+  "hardening_ablation_v1__advA_s1": {
+   "seconds": 1330.4801490306854,
+   "best_epoch": 17,
+   "epochs_run": 20
+  },
+  "hardening_ablation_v1__advA_s2": {
+   "seconds": 1014.0898869037628,
+   "best_epoch": 12,
+   "epochs_run": 17
+  },
+  "hardening_ablation_v1__advB_s0": {
+   "seconds": 820.295832157135,
+   "best_epoch": 15,
+   "epochs_run": 20
+  },
+  "hardening_ablation_v1__advB_s1": {
+   "seconds": 535.0337829589844,
+   "best_epoch": 12,
+   "epochs_run": 17
+  },
+  "hardening_ablation_v1__advB_s2": {
+   "seconds": 504.0192799568176,
+   "best_epoch": 11,
+   "epochs_run": 16
+  },
+  "defense_v1__advA_s0": {
+   "seconds": 609.4520907402039,
+   "best_epoch": 17,
+   "epochs_run": 20
+  },
+  "defense_v1__advA_s1": {
+   "seconds": 456.827112197876,
+   "best_epoch": 10,
+   "epochs_run": 15
+  },
+  "defense_v1__advA_s2": {
+   "seconds": 494.87076115608215,
+   "best_epoch": 11,
+   "epochs_run": 16
+  },
+  "defense_v1__advB_s0": {
+   "seconds": 502.5193829536438,
+   "best_epoch": 11,
+   "epochs_run": 16
+  },
+  "defense_v1__advB_s1": {
+   "seconds": 489.63604378700256,
+   "best_epoch": 11,
+   "epochs_run": 16
+  },
+  "defense_v1__advB_s2": {
+   "seconds": 366.5975170135498,
+   "best_epoch": 7,
+   "epochs_run": 12
+  },
+  "defense_v1__control_s0": {
+   "seconds": 612.8666112422943,
+   "best_epoch": 16,
+   "epochs_run": 20
+  },
+  "defense_v1__control_s1": {
+   "seconds": 610.7039687633514,
+   "best_epoch": 17,
+   "epochs_run": 20
+  },
+  "defense_v1__control_s2": {
+   "seconds": 520.2829730510712,
+   "best_epoch": 12,
+   "epochs_run": 17
+  }
+ }
+}

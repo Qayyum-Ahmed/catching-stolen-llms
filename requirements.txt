@@ -45,3 +45,4 @@ transformers==4.51.3
 typing-extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
+protobuf==7.36.2

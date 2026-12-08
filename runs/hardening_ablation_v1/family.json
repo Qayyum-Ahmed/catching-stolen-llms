@@ -1,0 +1,4 @@
+{
+ "written_at": "2026-12-08 01:06:40",
+ "F_ablation": "k=1, paired by configuration: ablation minus held-out-fold hardened and ablation minus clean-only, on {FNR, FPR, ASR, LA} (8 tests); Holm within the family, separately for original and excluded"
+}
